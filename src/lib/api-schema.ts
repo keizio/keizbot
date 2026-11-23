@@ -65,6 +65,27 @@ export const updateBotSchema = z.object({
   autonomy: autonomySchema.optional(),
   tools: z.array(z.enum(BOT_TOOLS)).max(30).optional(),
   skills: z.array(skillInputSchema).max(20).optional(),
+  dailyTokenCap: z.number().int().min(0).max(100_000_000).optional(),
+});
+
+export const scheduleIntervalSchema = z.enum(['hourly', 'daily', 'weekly']);
+
+export const createScheduleSchema = z.object({
+  prompt: z.string().min(1).max(4000),
+  interval: scheduleIntervalSchema,
+  hour: z.number().int().min(0).max(23).default(9),
+  minute: z.number().int().min(0).max(59).default(0),
+  weekday: z.number().int().min(0).max(6).default(1),
+  channelId: z.string().max(120).nullable().optional(),
+});
+
+export const updateScheduleSchema = z.object({
+  enabled: z.boolean().optional(),
+  prompt: z.string().min(1).max(4000).optional(),
+  interval: scheduleIntervalSchema.optional(),
+  hour: z.number().int().min(0).max(23).optional(),
+  minute: z.number().int().min(0).max(59).optional(),
+  weekday: z.number().int().min(0).max(6).optional(),
 });
 
 export const attachmentRefSchema = z.object({

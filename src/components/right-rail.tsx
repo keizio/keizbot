@@ -1,7 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { FolderTree, ListChecks, ListOrdered, Mail, SlidersHorizontal, TerminalSquare, X } from 'lucide-react';
+import {
+  CalendarClock,
+  FolderTree,
+  ListChecks,
+  ListOrdered,
+  Mail,
+  SlidersHorizontal,
+  TerminalSquare,
+  X,
+} from 'lucide-react';
 import type { Approval, Bot, QueuedMessage, Run, Task, TaskStatus } from '@/lib/types';
 import { TaskPanel } from '@/components/task-panel';
 import { FilePanel } from '@/components/file-panel';
@@ -9,17 +18,19 @@ import { TerminalPanel } from '@/components/terminal-panel';
 import { StatePanel } from '@/components/state-panel';
 import { QueuePanel } from '@/components/queue-panel';
 import { MailPanel } from '@/components/mail-panel';
+import { SchedulePanel } from '@/components/schedule-panel';
 import { cn } from '@/lib/utils';
 import { copyText, useContextMenu } from '@/components/ui/context-menu';
 
-type Tab = 'tasks' | 'queue' | 'files' | 'terminal' | 'mail' | 'state';
+type Tab = 'tasks' | 'queue' | 'files' | 'terminal' | 'mail' | 'auto' | 'state';
 
-const TABS: Array<{ id: Tab; label: string; icon: typeof ListChecks }> = [
+const TABS: Array<{ id: Tab; label: string; icon: typeof ListChecks; fullLabel?: string }> = [
   { id: 'tasks', label: 'Tasks', icon: ListChecks },
   { id: 'queue', label: 'Queue', icon: ListOrdered },
   { id: 'files', label: 'Files', icon: FolderTree },
   { id: 'terminal', label: 'Shell', icon: TerminalSquare },
   { id: 'mail', label: 'Mail', icon: Mail },
+  { id: 'auto', label: 'Auto', icon: CalendarClock, fullLabel: 'Scheduled runs' },
   { id: 'state', label: 'State', icon: SlidersHorizontal },
 ];
 
@@ -87,9 +98,10 @@ export function RightRail({
                     : []),
                 ])
               }
-              title={item.id === 'queue' ? `Queue${queue.length ? ` · ${queue.length}` : ''}` : undefined}
+              title={item.id === 'queue' ? `Queue${queue.length ? ` · ${queue.length}` : ''}` : item.fullLabel}
+              aria-label={item.fullLabel ? `${item.label}: ${item.fullLabel}` : undefined}
               className={cn(
-                'tab min-w-0 flex-1 justify-center gap-1 px-0.5 text-[11px]',
+                'tab min-w-0 flex-1 justify-center gap-0.5 px-0 text-[11px]',
                 tab === item.id && 'active',
               )}
             >
@@ -144,6 +156,11 @@ export function RightRail({
         {tab === 'files' && <FilePanel botId={bot.id} workspace={workspace} />}
         {tab === 'terminal' && <TerminalPanel botId={bot.id} />}
         {tab === 'mail' && <MailPanel botId={bot.id} />}
+        {tab === 'auto' && (
+          <div className="scroll-area h-full">
+            <SchedulePanel bot={bot} onOpenState={() => setTab('state')} />
+          </div>
+        )}
         {tab === 'state' && (
           <div className="scroll-area h-full">
             <StatePanel

@@ -131,6 +131,7 @@ export default function BotPage() {
             onResolve={ws.resolveApproval}
             onRemoveQueued={ws.removeQueued}
             onClearQueue={ws.clearQueued}
+            onClearChat={ws.clearChat}
             onBotChange={onBotChange}
           />
         </div>

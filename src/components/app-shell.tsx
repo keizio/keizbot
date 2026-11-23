@@ -16,7 +16,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import type { Bot, Organization, Team } from '@/lib/types';
+import type { Bot, Channel, Organization, Team } from '@/lib/types';
 import { api, isUnauthorized } from '@/lib/client/api';
 import { BotAvatar } from '@/lib/avatar';
 import { cn } from '@/lib/utils';
@@ -110,6 +110,14 @@ export function AppShell({ children, title, subtitle, actions, back, flush }: Sh
   const [activeOrg, setActiveOrg] = useState('');
   const [teams, setTeams] = useState<Team[]>([]);
   const [deleting, setDeleting] = useState(false);
+  const [expandedTeams, setExpandedTeams] = useState<Set<string>>(new Set());
+  const [teamChannels, setTeamChannels] = useState<
+    Record<string, { channels: Channel[]; loading: boolean; error: string }>
+  >({});
+  const [activeTeamChannel, setActiveTeamChannel] = useState<{
+    teamId: string;
+    channelId: string | null;
+  } | null>(null);
   const contextMenu = useContextMenu();
 
   const load = useCallback(async () => {
@@ -147,6 +155,77 @@ export function AppShell({ children, title, subtitle, actions, back, flush }: Sh
     window.addEventListener('keizbot:teams-changed', refresh);
     return () => window.removeEventListener('keizbot:teams-changed', refresh);
   }, [load]);
+
+  const loadTeamChannels = useCallback(async (teamId: string) => {
+    setTeamChannels((prev) => ({
+      ...prev,
+      [teamId]: { channels: prev[teamId]?.channels ?? [], loading: true, error: '' },
+    }));
+    try {
+      const result = await api<{ channels: Channel[] }>(`/api/teams/${teamId}/channels`);
+      setTeamChannels((prev) => ({
+        ...prev,
+        [teamId]: { channels: result.channels, loading: false, error: '' },
+      }));
+    } catch (cause) {
+      setTeamChannels((prev) => ({
+        ...prev,
+        [teamId]: {
+          channels: prev[teamId]?.channels ?? [],
+          loading: false,
+          error: cause instanceof Error ? cause.message : 'Could not load channels',
+        },
+      }));
+    }
+  }, []);
+
+  const toggleTeam = (teamId: string) => {
+    const expands = !expandedTeams.has(teamId);
+    setExpandedTeams((prev) => {
+      const next = new Set(prev);
+      if (next.has(teamId)) next.delete(teamId);
+      else next.add(teamId);
+      return next;
+    });
+    if (expands) void loadTeamChannels(teamId);
+  };
+
+  // Keep a channel's dot current while its team is open, and pick up a new
+  // channel created from the team page.
+  useEffect(() => {
+    if (expandedTeams.size === 0) return;
+    const timer = setInterval(() => {
+      for (const teamId of expandedTeams) void loadTeamChannels(teamId);
+    }, 15_000);
+    return () => clearInterval(timer);
+  }, [expandedTeams, loadTeamChannels]);
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const match = /^\/teams\/([^/]+)/.exec(window.location.pathname);
+      if (!match) {
+        setActiveTeamChannel(null);
+        return;
+      }
+      setActiveTeamChannel({
+        teamId: match[1],
+        channelId: new URLSearchParams(window.location.search).get('channel'),
+      });
+    };
+    syncFromUrl();
+    const onChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ teamId?: string; channelId?: string | null }>).detail;
+      if (detail?.teamId) {
+        setActiveTeamChannel({ teamId: detail.teamId, channelId: detail.channelId ?? null });
+      }
+    };
+    window.addEventListener('keizbot:channel-changed', onChange);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('keizbot:channel-changed', onChange);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
+  }, [pathname]);
 
   const switchOrganization = async (id: string) => {
     if (!id || id === activeOrg) return;
@@ -269,20 +348,100 @@ export function AppShell({ children, title, subtitle, actions, back, flush }: Sh
               +
             </Link>
           </div>
-          {teams.map((team) => (
-            <Link
-              key={team.id}
-              href={`/teams/${team.id}`}
-              className={cn(
-                'mb-0.5 flex items-center gap-2 rounded-md px-1.5 py-1 transition',
-                pathname === `/teams/${team.id}` ? 'bg-ink-750' : 'hover:bg-ink-800',
-              )}
-            >
-              <BotAvatar seed={team.avatarSeed} size={20} className="shrink-0 rounded-[5px]" />
-              <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink-soft">{team.name}</span>
-              <span className="text-[11px] text-dim">{team.memberCount ?? 0}</span>
-            </Link>
-          ))}
+          {teams.map((team) => {
+            const expanded = expandedTeams.has(team.id);
+            const entry = teamChannels[team.id];
+            const channels = entry?.channels ?? [];
+            const unread = channels.reduce((sum, channel) => sum + (channel.unread ?? 0), 0);
+            const teamActive = pathname === `/teams/${team.id}`;
+            return (
+              <div key={team.id} className="mb-0.5">
+                <div
+                  className={cn(
+                    'flex items-center rounded-md transition',
+                    teamActive ? 'bg-ink-750' : 'hover:bg-ink-800',
+                  )}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleTeam(team.id)}
+                    aria-expanded={expanded}
+                    aria-label={`${expanded ? 'Collapse' : 'Expand'} channels for ${team.name}`}
+                    title={expanded ? 'Hide channels' : 'Show channels'}
+                    className="ml-0.5 flex size-5 shrink-0 items-center justify-center rounded text-dim transition hover:text-fog"
+                  >
+                    <ChevronRight
+                      size={11}
+                      className={cn('transition-transform', expanded && 'rotate-90')}
+                    />
+                  </button>
+                  <Link
+                    href={`/teams/${team.id}`}
+                    className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md px-1 py-1"
+                  >
+                    <BotAvatar seed={team.avatarSeed} size={20} className="shrink-0 rounded-[5px]" />
+                    <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink-soft">{team.name}</span>
+                    {unread > 0 && (
+                      <>
+                        <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+                        <span className="sr-only">{unread} unread</span>
+                      </>
+                    )}
+                    <span className="text-[11px] text-dim">{team.memberCount ?? 0}</span>
+                  </Link>
+                </div>
+                {expanded && (
+                  <div className="mb-1 ml-[26px] border-l border-line-soft pl-1.5">
+                    {!entry && (
+                      <div className="my-1 h-5 w-28 rounded shimmer" aria-hidden />
+                    )}
+                    {entry?.error && (
+                      <p className="px-1 py-1 text-[11px] text-danger">{entry.error}</p>
+                    )}
+                    {channels.map((channel) => {
+                      const active =
+                        activeTeamChannel?.teamId === team.id
+                        && activeTeamChannel.channelId === channel.id;
+                      const channelUnread = channel.unread ?? 0;
+                      return (
+                        <Link
+                          key={channel.id}
+                          href={`/teams/${team.id}?channel=${channel.id}`}
+                          onClick={() =>
+                            window.dispatchEvent(
+                              new CustomEvent('keizbot:channel-changed', {
+                                detail: { teamId: team.id, channelId: channel.id },
+                              }),
+                            )
+                          }
+                          aria-current={active ? 'page' : undefined}
+                          aria-label={`#${channel.name}${channelUnread > 0 ? `, ${channelUnread} unread` : ''}`}
+                          className={cn(
+                            'flex items-center gap-1 rounded px-1.5 py-[3px] text-[11px] transition',
+                            active
+                              ? 'bg-ink-800 text-fog'
+                              : 'text-muted hover:bg-ink-800 hover:text-fog',
+                          )}
+                        >
+                          <span className="text-dim" aria-hidden>#</span>
+                          <span className="min-w-0 flex-1 truncate">{channel.name}</span>
+                          {channelUnread > 0 && (
+                            <>
+                              <span className="size-1 shrink-0 rounded-full bg-accent" aria-hidden />
+                              <span className="sr-only">unread</span>
+                            </>
+                          )}
+                        </Link>
+                      );
+                    })}
+                    {entry && !entry.loading && channels.length === 0 && (
+                      <p className="px-1 py-1 text-[11px] text-dim">No active channels</p>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-1.5 px-2 pt-2">

@@ -95,6 +95,11 @@ export interface Bot {
   autonomy: Autonomy;
   tools: string[];
   skills: BotSkill[];
+  /**
+   * Token ceiling for unattended runs in one local day. `0` or absent means no
+   * ceiling. Chat runs are exempt from the ceiling but still count towards it.
+   */
+  dailyTokenCap?: number;
   status: BotStatus;
   activity: string;
   orgId: string;
@@ -194,6 +199,63 @@ export interface Run {
   usage?: TokenUsage | null;
   startedAt: string;
   endedAt: string | null;
+}
+
+export type ScheduleInterval = 'hourly' | 'daily' | 'weekly';
+
+/** A time-based prompt. Runs only when the bot is idle, capped and opted in. */
+export interface Schedule {
+  id: string;
+  botId: string;
+  /** Team channel the run posts in; null for a direct bot. */
+  channelId: string | null;
+  prompt: string;
+  interval: ScheduleInterval;
+  /** 0–23, local time. Ignored for `hourly`. */
+  hour: number;
+  /** 0–59, local time. */
+  minute: number;
+  /** 0 (Sunday) – 6, local time. Only for `weekly`. */
+  weekday: number;
+  enabled: boolean;
+  lastRunAt: string | null;
+  nextRunAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface UsageDay {
+  /** Local calendar day, `YYYY-MM-DD`. */
+  date: string;
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  runs: number;
+}
+
+export interface BotUsage {
+  botId: string;
+  name: string;
+  todayTokens: number;
+  /** Runs started for this bot in the local day. */
+  runsToday: number;
+  /** 0 means no ceiling. */
+  cap: number;
+  /** True when a scheduled run would be refused right now. */
+  capped: boolean;
+}
+
+export interface UsageSummary {
+  today: UsageDay;
+  days: UsageDay[];
+  bots: BotUsage[];
+}
+
+export interface BackupResult {
+  path: string;
+  databaseBytes: number;
+  workspaceBytes: number;
+  createdAt: string;
 }
 
 export interface QueuedMessage {

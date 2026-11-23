@@ -17,11 +17,16 @@ import type {
   QueuedMessage,
   Run,
   RunStatus,
+  Schedule,
+  ScheduleInterval,
   Task,
   TaskPriority,
   TaskStatus,
   TokenUsage,
   ToolCallView,
+  UsageDay,
+  BotUsage,
+  UsageSummary,
 } from '@/lib/types';
 import { BOT_TOOLS } from '@/lib/types';
 import fs from 'node:fs';
@@ -66,6 +71,7 @@ function botFromRow(row: Row): Bot {
     autonomy: str(row.autonomy, 'approve') as Autonomy,
     tools: parseJson<string[]>(row.tools, []),
     skills: listSkills(id),
+    dailyTokenCap: num(row.daily_token_cap),
     status: str(row.status, 'idle') as BotStatus,
     activity: str(row.activity, 'Waiting for a task'),
     orgId: str(row.org_id),
@@ -191,6 +197,24 @@ function channelFromRow(row: Row): Channel {
     archived: num(row.archived) === 1,
     lastReadAt: (row.last_read_at as string | null) ?? null,
     unread: row.unread === undefined ? undefined : num(row.unread),
+    createdAt: str(row.created_at),
+    updatedAt: str(row.updated_at),
+  };
+}
+
+function scheduleFromRow(row: Row): Schedule {
+  return {
+    id: str(row.id),
+    botId: str(row.bot_id),
+    channelId: (row.channel_id as string | null) ?? null,
+    prompt: str(row.prompt),
+    interval: str(row.interval, 'daily') as ScheduleInterval,
+    hour: num(row.hour, 9),
+    minute: num(row.minute, 0),
+    weekday: num(row.weekday, 1),
+    enabled: num(row.enabled) === 1,
+    lastRunAt: (row.last_run_at as string | null) ?? null,
+    nextRunAt: str(row.next_run_at),
     createdAt: str(row.created_at),
     updatedAt: str(row.updated_at),
   };
@@ -338,6 +362,7 @@ export function updateBot(
       | 'baseUrl'
       | 'autonomy'
       | 'tools'
+      | 'dailyTokenCap'
       | 'status'
       | 'activity'
     >
@@ -349,7 +374,7 @@ export function updateBot(
   db()
     .prepare(
       `UPDATE bots SET name = ?, role = ?, avatar_seed = ?, instructions = ?, provider = ?, model = ?,
-       base_url = ?, autonomy = ?, tools = ?, status = ?, activity = ?, updated_at = ? WHERE id = ?`,
+       base_url = ?, autonomy = ?, tools = ?, daily_token_cap = ?, status = ?, activity = ?, updated_at = ? WHERE id = ?`,
     )
     .run(
       next.name,
@@ -361,6 +386,7 @@ export function updateBot(
       next.baseUrl,
       next.autonomy,
       JSON.stringify(next.tools),
+      next.dailyTokenCap ?? 0,
       next.status,
       next.activity,
       now(),
@@ -430,6 +456,7 @@ export function deleteBot(id: string): void {
     .prepare('DELETE FROM run_events WHERE run_id IN (SELECT id FROM runs WHERE bot_id = ? AND team_id IS NULL)')
     .run(id);
   db().prepare('DELETE FROM approvals WHERE bot_id = ?').run(id);
+  db().prepare('DELETE FROM schedules WHERE bot_id = ?').run(id);
   db().prepare('DELETE FROM bot_message_queue WHERE bot_id = ?').run(id);
   deleteMailForBot(id);
   db().prepare('DELETE FROM bot_skills WHERE bot_id = ?').run(id);
@@ -998,6 +1025,248 @@ export function markInterruptedRuns(): Array<{
     teamId: (row.team_id as string | null) ?? null,
     channelId: (row.channel_id as string | null) ?? null,
   }));
+}
+
+// ------------------------------------------------------------------ schedules
+
+export const MAX_SCHEDULES_PER_BOT = 10;
+
+export class ScheduleLimitError extends Error {
+  constructor() {
+    super(`At most ${MAX_SCHEDULES_PER_BOT} schedules are allowed per bot`);
+  }
+}
+
+export interface CreateScheduleInput {
+  botId: string;
+  channelId?: string | null;
+  prompt: string;
+  interval: ScheduleInterval;
+  hour?: number;
+  minute?: number;
+  weekday?: number;
+  enabled?: boolean;
+  nextRunAt: string;
+}
+
+export function listSchedules(botId: string): Schedule[] {
+  const rows = db()
+    .prepare('SELECT * FROM schedules WHERE bot_id = ? ORDER BY next_run_at ASC, created_at ASC')
+    .all(botId) as Row[];
+  return rows.map(scheduleFromRow);
+}
+
+export function getSchedule(id: string): Schedule | null {
+  const row = db().prepare('SELECT * FROM schedules WHERE id = ?').get(id) as Row | undefined;
+  return row ? scheduleFromRow(row) : null;
+}
+
+export function countSchedules(botId: string): number {
+  const row = db()
+    .prepare('SELECT COUNT(*) AS count FROM schedules WHERE bot_id = ?')
+    .get(botId) as Row;
+  return num(row.count);
+}
+
+export function createSchedule(input: CreateScheduleInput): Schedule {
+  if (!getBot(input.botId)) throw new Error('Bot not found');
+  if (countSchedules(input.botId) >= MAX_SCHEDULES_PER_BOT) throw new ScheduleLimitError();
+  const id = uid('sched');
+  const at = now();
+  db()
+    .prepare(
+      `INSERT INTO schedules
+       (id, bot_id, channel_id, prompt, interval, hour, minute, weekday, enabled, last_run_at, next_run_at, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`,
+    )
+    .run(
+      id,
+      input.botId,
+      input.channelId ?? null,
+      input.prompt,
+      input.interval,
+      input.hour ?? 9,
+      input.minute ?? 0,
+      input.weekday ?? 1,
+      input.enabled === false ? 0 : 1,
+      input.nextRunAt,
+      at,
+      at,
+    );
+  return getSchedule(id)!;
+}
+
+export function updateSchedule(
+  id: string,
+  patch: Partial<
+    Pick<Schedule, 'prompt' | 'interval' | 'hour' | 'minute' | 'weekday' | 'enabled' | 'nextRunAt'>
+  >,
+): Schedule | null {
+  const current = getSchedule(id);
+  if (!current) return null;
+  const next = { ...current, ...patch };
+  db()
+    .prepare(
+      `UPDATE schedules SET prompt = ?, interval = ?, hour = ?, minute = ?, weekday = ?, enabled = ?,
+       next_run_at = ?, updated_at = ? WHERE id = ?`,
+    )
+    .run(
+      next.prompt,
+      next.interval,
+      next.hour,
+      next.minute,
+      next.weekday,
+      next.enabled ? 1 : 0,
+      next.nextRunAt,
+      now(),
+      id,
+    );
+  return getSchedule(id);
+}
+
+export function deleteSchedule(id: string): boolean {
+  const result = db().prepare('DELETE FROM schedules WHERE id = ?').run(id);
+  return Number(result.changes) > 0;
+}
+
+export function setScheduleNextRun(id: string, nextRunAt: string): void {
+  db().prepare('UPDATE schedules SET next_run_at = ?, updated_at = ? WHERE id = ?').run(nextRunAt, now(), id);
+}
+
+export function setScheduleLastRun(id: string, lastRunAt: string): void {
+  db().prepare('UPDATE schedules SET last_run_at = ?, updated_at = ? WHERE id = ?').run(lastRunAt, now(), id);
+}
+
+/**
+ * Enabled schedules whose slot has arrived. A deleted bot's schedules are
+ * excluded here so a tombstone cannot keep firing.
+ */
+export function listDueSchedules(nowIso: string): Schedule[] {
+  const rows = db()
+    .prepare(
+      `SELECT s.* FROM schedules s
+       JOIN bots b ON b.id = s.bot_id
+       WHERE s.enabled = 1 AND s.next_run_at <= ? AND b.deleted_at IS NULL
+       ORDER BY s.next_run_at ASC, s.created_at ASC`,
+    )
+    .all(nowIso) as Row[];
+  return rows.map(scheduleFromRow);
+}
+
+// ---------------------------------------------------------------------- usage
+
+/** Local midnight as an ISO UTC string, so it compares with stored run times. */
+function localDayStart(at: Date): string {
+  return new Date(at.getFullYear(), at.getMonth(), at.getDate()).toISOString();
+}
+
+export function localDayKey(at: Date): string {
+  const month = String(at.getMonth() + 1).padStart(2, '0');
+  const day = String(at.getDate()).padStart(2, '0');
+  return `${at.getFullYear()}-${month}-${day}`;
+}
+
+/**
+ * Tokens spent by one bot since local midnight. This is the cap's input; a
+ * running run has not been recorded yet, so the manager adds its live usage.
+ */
+export function todayTokensForBot(botId: string, at: Date = new Date()): number {
+  const row = db()
+    .prepare(
+      `SELECT COALESCE(SUM(total_tokens), 0) AS tokens
+       FROM runs WHERE bot_id = ? AND started_at >= ?`,
+    )
+    .get(botId, localDayStart(at)) as Row;
+  return num(row.tokens);
+}
+
+export interface UsageSummaryOptions {
+  days?: number;
+  orgId?: string;
+  now?: Date;
+}
+
+/**
+ * Local-day token totals for the active organization. Runs with no reported
+ * usage count as zero tokens but still count as runs. Days are returned oldest
+ * first, including empty days, so a chart does not have gaps.
+ */
+export function usageSummary(options: UsageSummaryOptions = {}): UsageSummary {
+  const at = options.now ?? new Date();
+  const requested = Number.isFinite(options.days) ? Math.trunc(options.days as number) : 7;
+  const days = Math.min(30, Math.max(1, requested));
+  const orgId = options.orgId ?? activeOrganizationId();
+  const windowStart = new Date(at.getFullYear(), at.getMonth(), at.getDate() - (days - 1));
+
+  const rows = db()
+    .prepare(
+      `SELECT date(r.started_at, 'localtime') AS day,
+              COALESCE(SUM(r.input_tokens), 0) AS input_tokens,
+              COALESCE(SUM(r.output_tokens), 0) AS output_tokens,
+              COALESCE(SUM(r.total_tokens), 0) AS total_tokens,
+              COUNT(*) AS runs
+       FROM runs r
+       JOIN bots b ON b.id = r.bot_id
+       WHERE b.org_id = ? AND r.started_at >= ?
+       GROUP BY day`,
+    )
+    .all(orgId, windowStart.toISOString()) as Row[];
+
+  const byDay = new Map<string, UsageDay>();
+  for (const row of rows) {
+    const date = str(row.day);
+    byDay.set(date, {
+      date,
+      inputTokens: num(row.input_tokens),
+      outputTokens: num(row.output_tokens),
+      totalTokens: num(row.total_tokens),
+      runs: num(row.runs),
+    });
+  }
+
+  const emptyDay = (date: string): UsageDay => ({
+    date,
+    inputTokens: 0,
+    outputTokens: 0,
+    totalTokens: 0,
+    runs: 0,
+  });
+  const dayList: UsageDay[] = [];
+  for (let offset = days - 1; offset >= 0; offset -= 1) {
+    const date = localDayKey(new Date(at.getFullYear(), at.getMonth(), at.getDate() - offset));
+    dayList.push(byDay.get(date) ?? emptyDay(date));
+  }
+  const today = dayList[dayList.length - 1] ?? emptyDay(localDayKey(at));
+
+  const botRows = db()
+    .prepare(
+      `SELECT r.bot_id AS bot_id, COALESCE(SUM(r.total_tokens), 0) AS tokens,
+              COUNT(*) AS runs
+       FROM runs r
+       JOIN bots b ON b.id = r.bot_id
+       WHERE b.org_id = ? AND b.deleted_at IS NULL AND r.started_at >= ?
+       GROUP BY r.bot_id`,
+    )
+    .all(orgId, localDayStart(at)) as Row[];
+  const todayByBot = new Map(
+    botRows.map((row) => [str(row.bot_id), { tokens: num(row.tokens), runs: num(row.runs) }]),
+  );
+
+  const bots: BotUsage[] = listBots(orgId).map((bot) => {
+    const entry = todayByBot.get(bot.id);
+    const todayTokens = entry?.tokens ?? 0;
+    const cap = bot.dailyTokenCap ?? 0;
+    return {
+      botId: bot.id,
+      name: bot.name,
+      todayTokens,
+      runsToday: entry?.runs ?? 0,
+      cap,
+      capped: cap > 0 && todayTokens >= cap,
+    };
+  });
+
+  return { today, days: dayList, bots };
 }
 
 // --------------------------------------------------------------------- queue

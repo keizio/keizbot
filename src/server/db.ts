@@ -214,6 +214,24 @@ CREATE TABLE IF NOT EXISTS approvals (
 );
 CREATE INDEX IF NOT EXISTS approvals_bot ON approvals(bot_id, status);
 
+CREATE TABLE IF NOT EXISTS schedules (
+  id TEXT PRIMARY KEY,
+  bot_id TEXT NOT NULL,
+  channel_id TEXT,
+  prompt TEXT NOT NULL,
+  interval TEXT NOT NULL DEFAULT 'daily',
+  hour INTEGER NOT NULL DEFAULT 9,
+  minute INTEGER NOT NULL DEFAULT 0,
+  weekday INTEGER NOT NULL DEFAULT 1,
+  enabled INTEGER NOT NULL DEFAULT 1,
+  last_run_at TEXT,
+  next_run_at TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  FOREIGN KEY (bot_id) REFERENCES bots(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS schedules_due ON schedules(enabled, next_run_at);
+
 CREATE TABLE IF NOT EXISTS run_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   run_id TEXT NOT NULL,
@@ -290,6 +308,7 @@ function connect(): DatabaseSync {
   ensureColumn(db, 'bots', 'org_id', 'org_id TEXT');
   ensureColumn(db, 'bots', 'team_id', 'team_id TEXT');
   ensureColumn(db, 'bots', 'deleted_at', 'deleted_at TEXT');
+  ensureColumn(db, 'bots', 'daily_token_cap', 'daily_token_cap INTEGER NOT NULL DEFAULT 0');
   ensureColumn(db, 'tasks', 'team_id', 'team_id TEXT');
   ensureColumn(db, 'tasks', 'assignee_bot_id', 'assignee_bot_id TEXT');
   ensureColumn(db, 'runs', 'team_id', 'team_id TEXT');

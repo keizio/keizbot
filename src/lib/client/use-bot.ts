@@ -644,6 +644,17 @@ export function useBotWorkspace(botId: string) {
     }
   }, [botId]);
 
+  const clearChat = useCallback(async () => {
+    try {
+      await api(`/api/bots/${botId}/messages`, { method: 'DELETE' });
+      setMessages([]);
+      await sync();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not clear the transcript');
+      throw cause;
+    }
+  }, [botId, sync]);
+
   const toggleQueuePause = useCallback(
     async (paused: boolean) => {
       try {
@@ -705,6 +716,7 @@ export function useBotWorkspace(botId: string) {
     setTaskStatus,
     removeQueued,
     clearQueued,
+    clearChat,
     toggleQueuePause,
     reorderQueue,
     refresh,

@@ -4,14 +4,14 @@ Written after the mailbox, provider switcher, context compaction and approval-ga
 work landed. Every item below names the gap it closes and how to know it is done.
 Effort is relative, not calendar time.
 
-Status: **1.1 mail wake, 1.2 attachments, 2.1 search and the 2.2 channel backend
-are implemented and tested.** The only remaining 2.2 work is the desktop sidebar
-and composer wiring, owned by Frontend & UI/UX.
+Status: **Sprints 1 and 2 are done, including the channel sidebar and composer,
+and Sprint 3 is implemented and tested.** Remaining known gaps are listed under
+"Later, not now" and in `docs/sprint3.md`.
 
 State of the backlog: `docs/openbot-port.md` lists only browser/computer use and
-mobile as out of scope, plus the mail-reachability gap. This file is the plan for
-what comes before either. Provider retries, the run wall-clock bound and token
-accounting landed as a separate reliability pass; see `docs/run-reliability.md`.
+mobile as out of scope. This file is the plan for what comes before either.
+Provider retries, the run wall-clock bound and token accounting landed as a
+separate reliability pass; see `docs/run-reliability.md`.
 
 ---
 
@@ -126,6 +126,61 @@ See `docs/channels.md` for the model, the API contract and the rollback.
 Acceptance is tested at store and run-manager level in
 `src/server/channels.test.ts`; the sidebar and composer are not wired yet, so the
 desktop app still opens `#general` on every team.
+
+---
+
+## Sprint 3 — make it trustworthy when nobody is watching
+
+The console now has everything needed to *drive* a bot. It still has nothing that
+lets a bot work on its own schedule, and no way to see what it costs. That is the
+next real step, in two halves.
+
+### 3.1 Finish the shipped-but-invisible work — **done**
+
+- **Channels UI.** Team page channel strip with unread, create, rename, lead
+  override, archive and restore; the sidebar expands each team to its channels;
+  the composer and history follow the selected room; `?channel=` links work.
+- **Clear chat.** A labelled, confirmed control in the chat header calls the
+  existing delete route. Files, tasks and the queue are untouched, and it is
+  disabled mid-run.
+- **Backup.** One action writes a consistent `VACUUM INTO` snapshot plus the
+  workspaces under `dataDir()/backups/keizbot-<stamp>/`. The destination is
+  server-generated; no upload, prune or delete. Restore is manual and documented
+  in `docs/backup.md`.
+
+**Owner:** Frontend & UI/UX (channels, clear chat) and Backend & DBA (backup).
+
+### 3.2 Scheduled runs — **done**
+
+Hourly, daily or weekly prompts per bot, in its team channel. One ticker; a due
+schedule starts `trigger = 'schedule'`. It skips — never queues — when the bot is
+busy, `read_only`, paused, has an approval pending, or is at its daily token cap.
+A slot more than five minutes stale is consumed without a run, so opening the app
+after a long gap cannot fire yesterday's report.
+
+The daily token cap is per bot, opt-in (`0` = off), enforced when a scheduled run
+starts and again as its usage arrives, where the run is stopped and marked failed
+with a clear reason. Chat and handoff runs are never blocked by the cap; their
+tokens still count towards the day. A scheduled run starts at handoff depth 1, so
+it cannot delegate to a teammate whose cap the operator never set.
+
+**Owner:** Backend & DBA (scheduler, cap), Frontend (schedule panel and cap
+display), QA, SEC & Devops (loop and spend review).
+
+### 3.3 Usage you can see — **done, tokens only**
+
+Per-run tokens in Recent runs, a per-bot Today block (tokens, cap, runs) and an
+org-wide seven-day list, all from the stored run usage. A validated cap editor
+sits in the same panel.
+
+Currency cost is deliberately not shown: no trustworthy price table ships, and a
+guessed number is worse than none. Operator-entered prices remain a possible
+later addition, not a shipped feature.
+
+**Owner:** Backend & DBA (aggregate query), Frontend & UI/UX (panel).
+
+**Pass/fail:** if scheduled runs cannot be held under a hard daily cap and
+stopped cleanly, 3.2 does not ship. The rest can.
 
 ---
 

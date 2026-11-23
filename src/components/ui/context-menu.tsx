@@ -40,6 +40,8 @@ interface ContextMenuState {
 
 interface ContextApi {
   open: (event: React.MouseEvent, items: ContextMenuItem[], target?: HTMLElement) => void;
+  /** Open at a known point, for a keyboard click that has no pointer coordinates. */
+  openAt: (x: number, y: number, items: ContextMenuItem[], target?: HTMLElement) => void;
   close: () => void;
 }
 
@@ -294,9 +296,23 @@ export function ContextMenuProvider({ children }: { children: ReactNode }) {
       items,
       target: target ?? (event.target instanceof HTMLElement ? event.target : undefined),
       returnFocus:
-        document.activeElement instanceof HTMLElement
+        document.activeElement instanceof HTMLElement && document.activeElement !== document.body
           ? document.activeElement
           : target ?? (event.target instanceof HTMLElement ? event.target : null),
+    });
+  }, []);
+
+  const openAt = useCallback((x: number, y: number, items: ContextMenuItem[], target?: HTMLElement) => {
+    if (!items.length) return;
+    setMenu({
+      x,
+      y,
+      items,
+      target,
+      returnFocus:
+        document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+          ? document.activeElement
+          : target ?? null,
     });
   }, []);
 
@@ -351,7 +367,7 @@ export function ContextMenuProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <Context.Provider value={{ open, close }}>
+    <Context.Provider value={{ open, openAt, close }}>
       {children}
       {menu && createPortal(<MenuHost state={menu} onClose={close} />, document.body)}
     </Context.Provider>

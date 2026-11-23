@@ -31,6 +31,13 @@ the same interaction patterns, not a copy of its SolidJS code or assets.
   `load_skill`.
 - **Context compaction** — the transcript is budgeted in tokens, not message
   count (see below).
+- **Channels** — several conversations per team, with a channel strip, sidebar
+  expansion, per-channel unread and archive-with-history. `#general` is created
+  for every team.
+- **Scheduled runs** — hourly/daily/weekly prompts per bot, skipped while the bot
+  is busy, read-only, paused, awaiting approval or at its daily token cap.
+- **Usage and backup** — per-run and per-bot token totals with a cap editor, and
+  a one-action snapshot of the database and workspaces.
 
 ## Agent mailbox
 
@@ -49,8 +56,12 @@ The Mail tab in the workspace rail shows inbox and sent, with unread badges and
 the message body. An unread count also appears in the recipient's system prompt,
 which tells it to check mail before starting work.
 
-Known limit: nothing wakes an idle agent for mail. It is picked up on the next
-run, by which time the operator may have moved on.
+Mail can also wake an idle recipient, but only when the operator turns on the
+per-bot switch in the Mail tab; it is off by default because a wake spends
+tokens. A wake starts a `mail`-triggered run with the mail as the prompt. It is
+refused for `read_only` bots and while an approval is pending, and mail sent from
+a woken run can never wake anyone. A woken run starts at handoff depth 1, so it
+cannot hand off again; a busy recipient queues the mail instead.
 
 ## Credential routing
 

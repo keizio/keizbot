@@ -45,8 +45,11 @@ import {
   recordRunUsage,
   setQueuePaused as persistQueuePaused,
   setBotState,
+  todayTokensForBot,
 } from '../store';
 import { ensureWorkspace } from '../tools/paths';
+import { DAILY_CAP_MESSAGE, capReached } from './cap';
+import { ensureScheduleTicker } from '../schedules';
 import {
   startDeadline,
   runTimeoutMs,
@@ -89,11 +92,19 @@ export class QueueFullError extends Error {
   }
 }
 
+/** A scheduled run may not start once today's tokens have reached the cap. */
+export class DailyCapError extends Error {
+  constructor() {
+    super(DAILY_CAP_MESSAGE);
+  }
+}
+
 type HistoryMessage = ContextHistoryMessage;
 
 interface ActiveRun {
   runId: string;
   bot: Bot;
+  trigger: string;
   abort: AbortController;
   status: BotStatus;
   activity: string;
@@ -109,6 +120,9 @@ interface ActiveRun {
   failed: boolean;
   cancelled: boolean;
   closed: boolean;
+  /** Set when a scheduled run crossed the daily token cap mid-stream. */
+  capStopped: boolean;
+  capMessage: string | null;
   /** Wall-clock bound; null until startRun has created it. */
   deadline: RunDeadline | null;
   provider: string;
@@ -174,6 +188,12 @@ class RunManager {
     channelId?: string | null,
   ): StartRunResult {
     this.recover();
+    // Unattended work has a ceiling. Chat and handoff runs are exempt: a person
+    // is waiting for them, and they still count towards the same daily total.
+    if (trigger === 'schedule') {
+      const cap = getBot(bot.id)?.dailyTokenCap ?? bot.dailyTokenCap ?? 0;
+      if (capReached(cap, todayTokensForBot(bot.id))) throw new DailyCapError();
+    }
     // Every team run belongs to one channel. Resolve before touching history so
     // an id from another team fails here instead of reading the wrong room.
     const channel = teamId ? resolveTeamChannel(teamId, channelId) : null;
@@ -239,6 +259,7 @@ class RunManager {
     const active: ActiveRun = {
       runId: run.id,
       bot,
+      trigger,
       abort: new AbortController(),
       status: 'running',
       activity: 'Thinking…',
@@ -253,6 +274,8 @@ class RunManager {
       failed: false,
       cancelled: false,
       closed: false,
+      capStopped: false,
+      capMessage: null,
       deadline: null,
       provider: '',
       modelId: '',
@@ -342,7 +365,13 @@ class RunManager {
         for await (const chunk of stream) {
           if (active.abort.signal.aborted) break;
           const usage = readUsage(chunk);
-          if (usage) active.usage = newerUsage(active.usage, usage);
+          if (usage) {
+            active.usage = newerUsage(active.usage, usage);
+            if (active.trigger === 'schedule' && this.capCrossed(active)) {
+              this.stopForCap(active);
+              break;
+            }
+          }
           const event = mapChunk(chunk);
           if (event) this.publish(active, event);
         }
@@ -352,7 +381,9 @@ class RunManager {
         this.publish(active, { type: 'error', message: timeoutMessage(active.deadline.ms) });
       }
     } catch (cause) {
-      if (active.deadline?.timedOut) {
+      if (active.capStopped) {
+        // The cap error is already published; the abort below is our own.
+      } else if (active.deadline?.timedOut) {
         active.failed = true;
         this.publish(active, { type: 'error', message: timeoutMessage(active.deadline.ms) });
       } else if (active.abort.signal.aborted) {
@@ -364,6 +395,26 @@ class RunManager {
     } finally {
       this.finalize(active);
     }
+  }
+
+  /**
+   * Today's recorded tokens plus the run's live total. The run row is only
+   * written at finalize, so without the live part a cap could be crossed and
+   * never noticed until the next run.
+   */
+  private capCrossed(active: ActiveRun): boolean {
+    const cap = getBot(active.bot.id)?.dailyTokenCap ?? 0;
+    if (cap <= 0) return false;
+    return todayTokensForBot(active.bot.id) + (active.usage?.totalTokens ?? 0) >= cap;
+  }
+
+  private stopForCap(active: ActiveRun): void {
+    if (active.capStopped) return;
+    active.capStopped = true;
+    active.capMessage = DAILY_CAP_MESSAGE;
+    active.failed = true;
+    this.publish(active, { type: 'error', message: DAILY_CAP_MESSAGE });
+    active.abort.abort();
   }
 
   private publish(active: ActiveRun, event: ChatEvent): void {
@@ -431,7 +482,7 @@ class RunManager {
       return;
     }
     const timedOut = active.deadline?.timedOut ?? false;
-    const cancelled = !timedOut && (active.cancelled || active.abort.signal.aborted);
+    const cancelled = !timedOut && !active.capStopped && (active.cancelled || active.abort.signal.aborted);
     // The DB is authoritative: an operator can approve before the model loop
     // emits its last token. A stale in-memory counter would mark the bot as
     // waiting forever.
@@ -444,34 +495,47 @@ class RunManager {
           : cancelled
             ? 'cancelled'
             : 'done';
+    // A cap stop is a failed run, not a broken bot: it returns to idle so the
+    // next scheduled slot can be considered (and refused) cleanly.
     const botStatus: BotStatus =
-      status === 'waiting_approval' ? 'waiting_approval' : status === 'failed' ? 'error' : 'idle';
+      status === 'waiting_approval'
+        ? 'waiting_approval'
+        : active.capStopped
+          ? 'idle'
+          : status === 'failed'
+            ? 'error'
+            : 'idle';
     const activity =
       status === 'waiting_approval'
         ? 'Waiting for approval'
-        : status === 'failed'
-          ? timedOut
-            ? 'Run timed out'
-            : 'Run failed'
-          : status === 'cancelled'
-            ? 'Run cancelled'
-            : 'Ready for a task';
+        : active.capStopped
+          ? 'Daily token cap reached'
+          : status === 'failed'
+            ? timedOut
+              ? 'Run timed out'
+              : 'Run failed'
+            : status === 'cancelled'
+              ? 'Run cancelled'
+              : 'Ready for a task';
 
-    const assistantText =
-      active.text.trim() ||
-      (active.calls.length > 0
-        ? 'Worked on the task. Open the tool cards for details.'
-        : timedOut
-          ? 'Run stopped before it finished.'
-          : cancelled
-            ? 'Run cancelled.'
-            : 'No response.');
+    const assistantText = active.capStopped
+      ? active.text.trim() || active.capMessage || DAILY_CAP_MESSAGE
+      : active.text.trim() ||
+        (active.calls.length > 0
+          ? 'Worked on the task. Open the tool cards for details.'
+          : timedOut
+            ? 'Run stopped before it finished.'
+            : cancelled
+              ? 'Run cancelled.'
+              : 'No response.');
 
-    const runError = timedOut
-      ? timeoutMessage(active.deadline?.ms ?? 0)
-      : active.failed
-        ? 'Agent run failed'
-        : '';
+    const runError = active.capStopped
+      ? active.capMessage ?? DAILY_CAP_MESSAGE
+      : timedOut
+        ? timeoutMessage(active.deadline?.ms ?? 0)
+        : active.failed
+          ? 'Agent run failed'
+          : '';
 
     addMessage({
       botId: bot.id,
@@ -693,6 +757,9 @@ export function getRunManager(): RunManager {
   if (!existing || typeof existing.waitForBotIdle !== 'function' || typeof existing.waitForTeamRuns !== 'function') {
     globalThis.__keizbotRunManager = new RunManager();
   }
+  // Lazily start the one scheduler pass loop with the run layer. It is a no-op
+  // under NODE_ENV=test and behind a globalThis guard in dev.
+  ensureScheduleTicker();
   return globalThis.__keizbotRunManager!;
 }
 

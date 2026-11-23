@@ -1,23 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 import {
   Check,
   ChevronRight,
   Copy,
   FolderOpen,
+  Gauge,
   ListChecks,
   Shield,
   Sparkles,
 } from 'lucide-react';
-import type { Approval, Autonomy, Bot, Run, Task } from '@/lib/types';
+import type { Approval, Autonomy, Bot, Run, Task, UsageSummary } from '@/lib/types';
 import { BOT_TOOLS } from '@/lib/types';
 import { AutonomyControl } from '@/components/autonomy-control';
 import { StatusPill } from '@/components/status-pill';
 import { api } from '@/lib/client/api';
 import { formatRelative } from '@/lib/utils';
 import { copyText, useContextMenu } from '@/components/ui/context-menu';
+
+function localDayKey(value: Date | string): string {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 export function StatePanel({
   bot,
@@ -44,7 +53,15 @@ export function StatePanel({
 }) {
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [usage, setUsage] = useState<UsageSummary | null>(null);
+  const [usageError, setUsageError] = useState('');
+  const [capDraft, setCapDraft] = useState(String(bot.dailyTokenCap ?? 0));
+  const [capSaving, setCapSaving] = useState(false);
+  const [capError, setCapError] = useState('');
+  const [capSaved, setCapSaved] = useState(false);
   const contextMenu = useContextMenu();
+  const capFieldId = useId();
+  const capHintId = `${capFieldId}-hint`;
   // The meter measures against the history allowance the run actually uses, not
   // the whole model window. Measuring against the window made the bar top out at
   // 75% and the old 85% warning could never fire.
@@ -52,6 +69,76 @@ export function StatePanel({
   const done = tasks.filter((task) => task.status === 'done').length;
   const open = tasks.filter((task) => !['done', 'cancelled'].includes(task.status)).length;
   const blocked = tasks.filter((task) => task.status === 'blocked').length;
+
+  useEffect(() => {
+    let alive = true;
+    void api<UsageSummary>('/api/usage?days=7')
+      .then((result) => {
+        if (!alive) return;
+        setUsage(result);
+        setUsageError('');
+      })
+      .catch((cause) => {
+        if (alive) setUsageError(cause instanceof Error ? cause.message : 'Usage unavailable');
+      });
+    return () => {
+      alive = false;
+    };
+  }, [bot.id, runs]);
+
+  useEffect(() => {
+    setCapDraft(String(bot.dailyTokenCap ?? 0));
+  }, [bot.dailyTokenCap]);
+
+  const todayKey = localDayKey(new Date());
+  const todaysRuns = runs.filter((run) => localDayKey(run.startedAt) === todayKey);
+  const botUsage = usage?.bots.find((entry) => entry.botId === bot.id);
+  const todayTokens = botUsage?.todayTokens
+    ?? todaysRuns.reduce((sum, run) => sum + (run.usage?.totalTokens ?? 0), 0);
+  const cap = botUsage?.cap ?? bot.dailyTokenCap ?? 0;
+  const capped = cap > 0 && todayTokens >= cap;
+
+  const capNumber = Number(capDraft);
+  const capDraftValid =
+    /^\d+$/.test(capDraft.trim())
+    && Number.isInteger(capNumber)
+    && capNumber >= 0
+    && capNumber <= 100_000_000;
+  const capDirty = capDraftValid && capNumber !== cap;
+
+  const saveCap = async () => {
+    if (!capDraftValid) {
+      setCapError('Enter a whole number from 0 to 100,000,000. 0 means no cap.');
+      return;
+    }
+    setCapSaving(true);
+    setCapError('');
+    setCapSaved(false);
+    try {
+      const result = await api<{ bot: Bot }>(`/api/bots/${bot.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ dailyTokenCap: capNumber }),
+      });
+      setUsage((current) =>
+        current
+          ? {
+              ...current,
+              bots: current.bots.map((entry) =>
+                entry.botId === bot.id
+                  ? { ...entry, cap: capNumber, capped: capNumber > 0 && entry.todayTokens >= capNumber }
+                  : entry,
+              ),
+            }
+          : current,
+      );
+      setCapSaved(true);
+      onBotChange(result.bot);
+    } catch (cause) {
+      setCapError(cause instanceof Error ? cause.message : 'Could not save the cap');
+    } finally {
+      setCapSaving(false);
+    }
+  };
 
   const setAutonomy = async (autonomy: Autonomy) => {
     setSaving(true);
@@ -110,6 +197,107 @@ export function StatePanel({
               <p className="mt-1 text-[11.5px] text-dim">{item.label}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="p-4">
+        <div className="mb-2 flex items-center gap-2">
+          <Gauge size={12} className="text-accent" />
+          <span className="text-[12.5px] font-medium text-fog">Today</span>
+          {capped && <span className="chip chip-amber ml-auto h-[18px] text-[11px]">capped</span>}
+        </div>
+        <div className="grid grid-cols-3 border-t border-line-soft pt-3">
+          {[
+            { label: 'tokens', value: todayTokens.toLocaleString() },
+            { label: 'daily cap', value: cap > 0 ? cap.toLocaleString() : 'no cap' },
+            { label: 'runs', value: (botUsage?.runsToday ?? todaysRuns.length).toLocaleString() },
+          ].map((item) => (
+            <div key={item.label} className="text-center first:text-left last:text-right">
+              <p className="text-[15px] font-semibold leading-none text-fog">{item.value}</p>
+              <p className="mt-1 text-[11px] text-muted">{item.label}</p>
+            </div>
+          ))}
+        </div>
+        {capped && (
+          <p className="mt-2 text-[11px] leading-snug text-warn">
+            Scheduled runs are paused until tomorrow. Chat runs are not blocked.
+          </p>
+        )}
+        {usageError && (
+          <p role="alert" className="mt-1.5 text-[11px] text-danger">
+            {usageError}
+          </p>
+        )}
+
+        <div className="mt-3 border-t border-line-soft pt-2">
+          <p className="mb-1 text-[11px] text-muted">All agents · last 7 days</p>
+          {usage ? (
+            usage.days.map((day) => {
+              const date = new Date(`${day.date}T00:00:00`);
+              return (
+                <div key={day.date} className="flex items-center justify-between py-0.5 text-[11px]">
+                  <span className="text-muted">
+                    {date.toLocaleDateString([], { weekday: 'short' })} {date.getDate()}
+                    {day.date === todayKey ? ' · today' : ''}
+                  </span>
+                  <span className="font-mono text-muted">{day.totalTokens.toLocaleString()}</span>
+                </div>
+              );
+            })
+          ) : (
+            <p className="text-[11px] text-muted">Usage is loading.</p>
+          )}
+        </div>
+
+        <div className="mt-3 border-t border-line-soft pt-2">
+          <label htmlFor={capFieldId} className="text-[11px] text-muted">
+            Daily cap
+          </label>
+          <div className="mt-1 flex items-center gap-1.5">
+            <input
+              id={capFieldId}
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={100_000_000}
+              step={1}
+              value={capDraft}
+              onChange={(event) => {
+                setCapDraft(event.target.value);
+                setCapError('');
+                setCapSaved(false);
+              }}
+              aria-invalid={!capDraftValid}
+              aria-describedby={capHintId}
+              className="input h-8 min-w-0 flex-1 font-mono text-[12px]"
+            />
+            <button
+              type="button"
+              onClick={() => void saveCap()}
+              disabled={capSaving || !capDraftValid || !capDirty}
+              className="btn btn-soft h-8 shrink-0 px-2 text-[11px]"
+            >
+              {capSaving ? 'Saving…' : 'Save'}
+            </button>
+          </div>
+          <p id={capHintId} className="mt-1 text-[11px] leading-snug text-muted">
+            0 means no cap. Scheduled runs stop at this total; chat runs still count and are never blocked.
+          </p>
+          {!capDraftValid && (
+            <p className="mt-1 text-[11px] text-muted">
+              Enter a whole number from 0 to 100,000,000.
+            </p>
+          )}
+          {capError && (
+            <p role="alert" className="mt-1 text-[11px] text-danger">
+              {capError}
+            </p>
+          )}
+          {capSaved && (
+            <p role="status" className="mt-1 flex items-center gap-1 text-[11px] text-ok">
+              <Check size={10} /> Cap saved
+            </p>
+          )}
         </div>
       </section>
 
@@ -312,6 +500,14 @@ export function StatePanel({
                 <span className="truncate text-[11.5px] capitalize text-muted">
                   {run.status.replace('_', ' ')}
                 </span>
+                {run.usage && (
+                  <span
+                    className="shrink-0 font-mono text-[11px] text-muted"
+                    title={`${run.usage.inputTokens.toLocaleString()} input · ${run.usage.outputTokens.toLocaleString()} output tokens`}
+                  >
+                    {run.usage.totalTokens.toLocaleString()} tok
+                  </span>
+                )}
                 <span className="ml-auto shrink-0 text-[11.5px] text-dim">
                   {formatRelative(run.startedAt)}
                 </span>

@@ -16,6 +16,7 @@ import {
   replaceSkills,
   taskCounts,
   updateBot,
+  activeOrganizationId,
 } from '@/server/store';
 
 export const runtime = 'nodejs';
@@ -48,7 +49,8 @@ export async function PATCH(request: Request, { params }: Params) {
   const user = await getSession();
   if (!user) return unauthorized();
   const { id } = await params;
-  if (!getBot(id)) return error('Bot not found', 404);
+  const current = getBot(id);
+  if (!current || current.orgId !== activeOrganizationId()) return error('Bot not found', 404);
   try {
     const input = updateBotSchema.parse(await request.json());
     const { skills, teamId, ...patch } = input;

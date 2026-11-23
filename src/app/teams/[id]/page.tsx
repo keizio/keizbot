@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
+  AlertTriangle,
   FolderTree,
   ListChecks,
   MessageSquare,
@@ -13,8 +14,11 @@ import {
   Settings2,
   Trash2,
   Users,
+  X,
 } from 'lucide-react';
 import { AppShell } from '@/components/app-shell';
+import { ChannelStrip } from '@/components/chat/channel-strip';
+import { ChannelDialog } from '@/components/chat/channel-dialog';
 import { ChatPanel } from '@/components/chat/chat-panel';
 import { FilePanel } from '@/components/file-panel';
 import { TaskPanel } from '@/components/task-panel';
@@ -24,7 +28,7 @@ import { autonomyLabel } from '@/components/autonomy-control';
 import { BotAvatar } from '@/lib/avatar';
 import { api } from '@/lib/client/api';
 import { useTeamWorkspace } from '@/lib/client/use-team';
-import type { Bot, Run, Team } from '@/lib/types';
+import type { Bot, Channel, Run, Team } from '@/lib/types';
 import { cn, formatRelative } from '@/lib/utils';
 
 type Tab = 'chat' | 'tasks' | 'files' | 'members' | 'activity';
@@ -37,10 +41,13 @@ const TABS: Array<{ id: Tab; label: string; icon: typeof MessageSquare }> = [
   { id: 'activity', label: 'Activity', icon: Activity },
 ];
 
-export default function TeamPage() {
+function TeamPageContent() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const teamId = params.id;
-  const team = useTeamWorkspace(teamId);
+  const initialChannelId = searchParams.get('channel');
+  const team = useTeamWorkspace(teamId, initialChannelId);
   const [tab, setTab] = useState<Tab>('chat');
   const [allBots, setAllBots] = useState<Bot[]>([]);
   const [editOpen, setEditOpen] = useState(false);
@@ -48,6 +55,81 @@ export default function TeamPage() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [channelDialog, setChannelDialog] = useState<{ mode: 'create' | 'rename'; channel?: Channel } | null>(null);
+  const [channelDialogError, setChannelDialogError] = useState('');
+  const [channelBusy, setChannelBusy] = useState(false);
+  const [channelError, setChannelError] = useState('');
+
+  const setChannelUrl = useCallback((id: string | null) => {
+    const next = new URLSearchParams(window.location.search);
+    if (id) next.set('channel', id);
+    else next.delete('channel');
+    const query = next.toString();
+    router.replace(`/teams/${teamId}${query ? `?${query}` : ''}`, { scroll: false });
+    window.dispatchEvent(
+      new CustomEvent('keizbot:channel-changed', { detail: { teamId, channelId: id } }),
+    );
+  }, [router, teamId]);
+
+  const openChannel = async (id: string) => {
+    const next = await team.switchChannel(id);
+    setChannelUrl(next?.channelId ?? id);
+  };
+
+  const runChannelAction = async (action: () => Promise<void>) => {
+    setChannelError('');
+    try {
+      await action();
+    } catch (cause) {
+      setChannelError(cause instanceof Error ? cause.message : 'Could not update the channel');
+    }
+  };
+
+  const submitChannel = async (name: string) => {
+    if (!channelDialog) return;
+    setChannelBusy(true);
+    setChannelDialogError('');
+    try {
+      if (channelDialog.mode === 'create') {
+        const created = await team.createChannel(name);
+        setChannelDialog(null);
+        const next = await team.switchChannel(created.id);
+        setChannelUrl(next?.channelId ?? created.id);
+      } else if (channelDialog.channel) {
+        await team.renameChannel(channelDialog.channel.id, name);
+        setChannelDialog(null);
+      }
+    } catch (cause) {
+      setChannelDialogError(cause instanceof Error ? cause.message : 'Could not save the channel');
+    } finally {
+      setChannelBusy(false);
+    }
+  };
+
+  const archiveChannel = (channel: Channel) => {
+    void runChannelAction(async () => {
+      const wasOpen = team.channelId === channel.id;
+      const nextChannelId = await team.setChannelArchived(channel.id, true);
+      if (wasOpen) setChannelUrl(nextChannelId);
+    });
+  };
+
+  const restoreChannel = (channel: Channel) => {
+    void runChannelAction(async () => {
+      await team.setChannelArchived(channel.id, false);
+    });
+  };
+
+  // The sidebar and browser history can change `?channel=` without remounting
+  // this page; follow the URL so the visible room always matches the address.
+  useEffect(() => {
+    const requested = searchParams.get('channel');
+    if (!requested || requested === team.channelId) return;
+    void (async () => {
+      const next = await team.switchChannel(requested);
+      if (next?.channelId && next.channelId !== requested) setChannelUrl(next.channelId);
+    })();
+  }, [searchParams, team.channelId, team.switchChannel, setChannelUrl]);
 
   const loadBots = useCallback(async () => {
     try {
@@ -62,7 +144,9 @@ export default function TeamPage() {
     void loadBots();
   }, [loadBots]);
 
-  const lead = team.members.find((bot) => bot.id === team.team?.leadBotId) ?? team.members[0];
+  const lead = team.members.find(
+    (bot) => bot.id === team.channels.find((channel) => channel.id === team.channelId)?.leadBotId,
+  ) ?? team.members.find((bot) => bot.id === team.team?.leadBotId) ?? team.members[0];
   const fileBot = team.members.find((bot) => bot.id === fileBotId) ?? lead;
   const meeting = team.team;
   const activeCount = team.activeRuns.filter((entry) => entry.active).length;
@@ -152,6 +236,44 @@ export default function TeamPage() {
           </span>
         </div>
 
+        <ChannelStrip
+          channels={team.channels}
+          archivedChannels={team.archivedChannels}
+          activeChannelId={team.channelId}
+          members={team.members}
+          onSwitch={(id) => void openChannel(id)}
+          onCreate={() => {
+            setChannelDialogError('');
+            setChannelDialog({ mode: 'create' });
+          }}
+          onRename={(channel) => {
+            setChannelDialogError('');
+            setChannelDialog({ mode: 'rename', channel });
+          }}
+          onSetLead={(channel, leadBotId) => {
+            void runChannelAction(() => team.setChannelLead(channel.id, leadBotId));
+          }}
+          onArchive={archiveChannel}
+          onRestore={restoreChannel}
+        />
+        {channelError && (
+          <div
+            role="alert"
+            className="flex shrink-0 items-start gap-2 border-b border-danger/20 bg-danger/[0.06] px-3 py-1.5 text-[11px] text-danger"
+          >
+            <AlertTriangle size={11} className="mt-0.5 shrink-0" />
+            <span className="flex-1">{channelError}</span>
+            <button
+              type="button"
+              onClick={() => setChannelError('')}
+              aria-label="Dismiss channel error"
+              className="text-danger/70 transition hover:text-danger"
+            >
+              <X size={11} />
+            </button>
+          </div>
+        )}
+
         {tab === 'chat' && (
           <div className="flex min-h-0 flex-1 flex-col">
             <div className="flex shrink-0 items-center gap-2 border-b border-line-soft px-3 py-1.5 text-[11px] text-dim">
@@ -165,7 +287,7 @@ export default function TeamPage() {
               >
                 {team.members.map((bot) => (
                   <option key={bot.id} value={bot.id}>
-                    {bot.name}{bot.id === meeting.leadBotId ? ' · lead' : ''}
+                    {bot.name}{bot.id === lead?.id ? ' · lead' : ''}
                   </option>
                 ))}
               </select>
@@ -203,6 +325,8 @@ export default function TeamPage() {
                 onResolve={team.resolveApproval}
                 onRemoveQueued={team.removeQueued}
                 onClearQueue={team.clearQueue}
+                onClearChat={team.clearTranscript}
+                transcriptScope="team"
               />
             ) : (
               <div className="flex flex-1 items-center justify-center text-[12px] text-dim">
@@ -308,6 +432,20 @@ export default function TeamPage() {
         )}
       </div>
 
+      <ChannelDialog
+        open={Boolean(channelDialog)}
+        mode={channelDialog?.mode ?? 'create'}
+        initialName={channelDialog?.channel?.name ?? ''}
+        busy={channelBusy}
+        error={channelDialogError}
+        onClose={() => {
+          if (channelBusy) return;
+          setChannelDialog(null);
+          setChannelDialogError('');
+        }}
+        onSubmit={(name) => void submitChannel(name)}
+      />
+
       <ConfirmDialog
         open={deleteOpen}
         title="Delete this team?"
@@ -331,5 +469,13 @@ export default function TeamPage() {
         }}
       />
     </AppShell>
+  );
+}
+
+export default function TeamPage() {
+  return (
+    <Suspense fallback={<div className="p-6 text-[12px] text-muted">Loading team…</div>}>
+      <TeamPageContent />
+    </Suspense>
   );
 }

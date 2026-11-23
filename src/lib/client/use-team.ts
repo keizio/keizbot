@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
   Approval,
   Bot,
+  Channel,
   ChatEvent,
   Message,
   QueuedMessage,
@@ -14,7 +15,7 @@ import type {
   Team,
   ToolCallView,
 } from '@/lib/types';
-import { api } from './api';
+import { api, ApiError } from './api';
 
 export interface TeamBundle {
   team: Team;
@@ -22,6 +23,9 @@ export interface TeamBundle {
   tasks: Task[];
   runs: Run[];
   approvals: Approval[];
+  channels?: Channel[];
+  archivedChannels?: Channel[];
+  channelId?: string;
   messages: Message[];
   queue: QueuedMessage[];
   queuePaused: Record<string, boolean>;
@@ -69,9 +73,10 @@ function applyToolCall(calls: ToolCallView[], call: ToolCallView, phase: 'call' 
   return copy;
 }
 
-export function useTeamWorkspace(teamId: string) {
+export function useTeamWorkspace(teamId: string, initialChannelId?: string | null) {
   const [bundle, setBundle] = useState<TeamBundle | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [channelId, setChannelId] = useState<string | null>(initialChannelId ?? null);
   const [targetBotId, setTargetBotId] = useState<string | null>(null);
   const [streaming, setStreaming] = useState(false);
   const [activeRunId, setActiveRunId] = useState<string | null>(null);
@@ -84,6 +89,10 @@ export function useTeamWorkspace(teamId: string) {
   const targetRef = useRef<Bot | null>(null);
   const finalized = useRef(new Set<string>());
   const mounted = useRef(true);
+  // The selection lives in a ref as well so the 3 s poll and an explicit
+  // refresh always ask for the same room, even before React commits state.
+  const channelRef = useRef<string | null>(initialChannelId ?? null);
+  const appliedChannel = useRef<string | null>(null);
 
   const targetBot = bundle?.members.find((bot) => bot.id === targetBotId)
     ?? bundle?.members.find((bot) => bot.id === bundle.team.leadBotId)
@@ -94,17 +103,44 @@ export function useTeamWorkspace(teamId: string) {
   const apply = useCallback((next: TeamBundle) => {
     setBundle(next);
     setMessages(next.messages);
+    const channelChanged = (next.channelId ?? null) !== appliedChannel.current;
+    appliedChannel.current = next.channelId ?? null;
     setTargetBotId((current) => {
-      if (current && next.members.some((bot) => bot.id === current)) return current;
+      if (!channelChanged && current && next.members.some((bot) => bot.id === current)) {
+        return current;
+      }
+      // A new room starts at its own lead when it has one; the operator can
+      // still pick another member for this channel afterwards.
+      const channelLead = next.channels?.find((channel) => channel.id === next.channelId)?.leadBotId;
+      if (channelLead && next.members.some((bot) => bot.id === channelLead)) return channelLead;
       return next.team.leadBotId ?? next.members[0]?.id ?? null;
     });
+    // The server is the authority on which room was resolved; it can differ
+    // from the requested id when that channel no longer exists.
+    if (next.channelId) {
+      channelRef.current = next.channelId;
+      setChannelId(next.channelId);
+    }
     setLoadError('');
   }, []);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (): Promise<TeamBundle | null> => {
+    const requested = channelRef.current;
     try {
-      const next = await api<TeamBundle>(`/api/teams/${teamId}`);
-      if (!mounted.current) return;
+      let next: TeamBundle;
+      try {
+        next = await api<TeamBundle>(
+          `/api/teams/${teamId}${requested ? `?channelId=${encodeURIComponent(requested)}` : ''}`,
+        );
+      } catch (cause) {
+        // A link from before a channel was archived/hard-removed must still
+        // open the team rather than dead-end on a 404.
+        if (!requested || !(cause instanceof ApiError) || cause.status !== 404) throw cause;
+        channelRef.current = null;
+        setChannelId(null);
+        next = await api<TeamBundle>(`/api/teams/${teamId}`);
+      }
+      if (!mounted.current) return null;
       apply(next);
       if (next.activeRuns.some((entry) => entry.active)) {
         const active = next.activeRuns.find((entry) => entry.active);
@@ -113,12 +149,88 @@ export function useTeamWorkspace(teamId: string) {
           setActiveRunId(active.active.id);
         }
       }
+      return next;
     } catch (cause) {
       if (mounted.current) setLoadError(cause instanceof Error ? cause.message : 'Could not load the team');
+      return null;
     } finally {
       if (mounted.current) setLoading(false);
     }
   }, [apply, teamId]);
+
+  const switchChannel = useCallback(async (id: string) => {
+    if (channelRef.current === id) return null;
+    // Leaving a room detaches the live subscription only. The run keeps going
+    // server-side; switching back reattaches from the team bundle.
+    if (streamRef.current) {
+      streamRef.current.abort.abort();
+      streamRef.current = null;
+    }
+    activeRef.current = null;
+    setActiveRunId(null);
+    setStreaming(false);
+    channelRef.current = id;
+    setChannelId(id);
+    setMessages([]);
+    return refresh();
+  }, [refresh]);
+
+  const createChannel = useCallback(async (name: string, leadBotId?: string | null) => {
+    const result = await api<{ channel: Channel }>(`/api/teams/${teamId}/channels`, {
+      method: 'POST',
+      body: JSON.stringify({ name, ...(leadBotId ? { leadBotId } : {}) }),
+    });
+    await refresh();
+    return result.channel;
+  }, [refresh, teamId]);
+
+  const renameChannel = useCallback(async (id: string, name: string) => {
+    await api<{ channel: Channel }>(`/api/teams/${teamId}/channels/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ name }),
+    });
+    await refresh();
+  }, [refresh, teamId]);
+
+  const setChannelLead = useCallback(async (id: string, leadBotId: string | null) => {
+    await api<{ channel: Channel }>(`/api/teams/${teamId}/channels/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ leadBotId }),
+    });
+    const next = await refresh();
+    // The composer sends an explicit target, so move it with the override when
+    // the operator changes the room they are looking at.
+    if (next && id === channelRef.current) {
+      const lead = next.channels?.find((channel) => channel.id === id)?.leadBotId;
+      setTargetBotId(lead ?? next.team.leadBotId ?? next.members[0]?.id ?? null);
+    }
+  }, [refresh, teamId]);
+
+  const setChannelArchived = useCallback(async (id: string, archived: boolean) => {
+    await api<{ channel: Channel }>(`/api/teams/${teamId}/channels/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ archived }),
+    });
+    if (archived && channelRef.current === id) {
+      channelRef.current = null;
+      setChannelId(null);
+    }
+    const next = await refresh();
+    return next?.channelId ?? null;
+  }, [refresh, teamId]);
+
+  const clearTranscript = useCallback(async () => {
+    const target = targetRef.current;
+    if (!target) return;
+    try {
+      await api(`/api/bots/${target.id}/messages`, { method: 'DELETE' });
+      setMessages([]);
+      await refresh();
+    } catch (cause) {
+      setActionError(cause instanceof Error ? cause.message : 'Could not clear the transcript');
+      throw cause;
+    }
+  }, [refresh]);
 
   useEffect(() => {
     mounted.current = true;
@@ -274,7 +386,11 @@ export function useTeamWorkspace(teamId: string) {
         target?: { id: string; name: string; avatarSeed: string };
       }>(`/api/teams/${teamId}/chat`, {
         method: 'POST',
-        body: JSON.stringify({ message: text, targetBotId: target.id }),
+        body: JSON.stringify({
+          message: text,
+          targetBotId: target.id,
+          ...(channelRef.current ? { channelId: channelRef.current } : {}),
+        }),
       });
       const actual = result.target
         ? bundle?.members.find((bot) => bot.id === result.target!.id) ?? target
@@ -472,6 +588,9 @@ export function useTeamWorkspace(teamId: string) {
     approvals: bundle?.approvals ?? [],
     messages,
     queue: bundle?.queue ?? [],
+    channels: bundle?.channels ?? [],
+    archivedChannels: bundle?.archivedChannels ?? [],
+    channelId,
     queuePaused: targetBot ? bundle?.queuePaused?.[targetBot.id] ?? false : false,
     activeRuns: bundle?.activeRuns ?? [],
     targetBot,
@@ -484,6 +603,12 @@ export function useTeamWorkspace(teamId: string) {
     loading,
     send,
     stop,
+    switchChannel,
+    createChannel,
+    renameChannel,
+    setChannelLead,
+    setChannelArchived,
+    clearTranscript,
     resolveApproval,
     addTask,
     setTaskStatus,

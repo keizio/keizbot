@@ -7,6 +7,7 @@ import type { Components } from 'react-markdown';
 import {
   ArrowUp,
   CircleStop,
+  Eraser,
   Loader2,
   MessageSquare,
   Paperclip,
@@ -19,6 +20,7 @@ import type { Approval, Attachment, Bot, BotStatus, Message, QueuedMessage } fro
 import { BotAvatar } from '@/lib/avatar';
 import { splitAttachmentBlock } from '@/lib/attachments';
 import { autonomyLabel } from '@/components/autonomy-control';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ToolCard } from './tool-card';
 import { ModelSwitcher } from './model-switcher';
 import { copyText, useContextMenu } from '@/components/ui/context-menu';
@@ -55,7 +57,9 @@ export function ChatPanel({
   onResolve,
   onRemoveQueued,
   onClearQueue,
+  onClearChat,
   onBotChange,
+  transcriptScope = 'bot',
 }: {
   bot: Bot;
   messages: Message[];
@@ -71,15 +75,23 @@ export function ChatPanel({
   onResolve: (id: string, approved: boolean) => Promise<void>;
   onRemoveQueued: (id: string) => Promise<void>;
   onClearQueue: () => Promise<void>;
+  onClearChat?: () => Promise<void>;
   onBotChange?: (bot: Bot) => void;
+  transcriptScope?: 'bot' | 'team';
 }) {
   const [draft, setDraft] = useState('');
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
+  const [clearOpen, setClearOpen] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const [clearError, setClearError] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
   const contextMenu = useContextMenu();
   const awaiting = status === 'waiting_approval';
+  // A run that is active but not attached to this view (for example after a
+  // channel switch) still owns its message rows, so the transcript stays put.
+  const clearBlocked = streaming || status === 'running' || status === 'waiting_approval';
   const [resolving, setResolving] = useState<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -225,6 +237,20 @@ export function ChatPanel({
     }
   };
 
+  const clearChat = async () => {
+    if (!onClearChat) return;
+    setClearing(true);
+    setClearError('');
+    try {
+      await onClearChat();
+      setClearOpen(false);
+    } catch (cause) {
+      setClearError(cause instanceof Error ? cause.message : 'Could not clear the transcript');
+    } finally {
+      setClearing(false);
+    }
+  };
+
   const pendingIds = new Set(
     messages.flatMap((message) =>
       message.toolCalls.filter((call) => call.status === 'pending_approval').map((call) => call.approvalId),
@@ -242,6 +268,21 @@ export function ChatPanel({
             { type: 'item', label: 'Copy activity', onSelect: () => void copyText(activity) },
             { type: 'item', label: 'Copy provider', onSelect: () => void copyText(providerLabel ?? bot.provider) },
             { type: 'item', label: 'Copy model', onSelect: () => void copyText(bot.model) },
+            ...(onClearChat
+              ? [
+                  { type: 'separator' as const },
+                  {
+                    type: 'item' as const,
+                    label: 'Clear chat transcript…',
+                    danger: true,
+                    disabled: clearBlocked,
+                    onSelect: () => {
+                      setClearError('');
+                      setClearOpen(true);
+                    },
+                  },
+                ]
+              : []),
           ])
         }
       >
@@ -258,6 +299,21 @@ export function ChatPanel({
               title="Stop this run and clear its queue"
             >
               <CircleStop size={11} /> Stop
+            </button>
+          )}
+          {onClearChat && (
+            <button
+              type="button"
+              onClick={() => {
+                setClearError('');
+                setClearOpen(true);
+              }}
+              disabled={clearBlocked}
+              aria-label="Clear chat transcript"
+              title={clearBlocked ? 'Stop the run before clearing the transcript' : 'Clear chat transcript'}
+              className="flex size-7 items-center justify-center rounded text-dim transition hover:bg-ink-800 hover:text-danger disabled:opacity-40"
+            >
+              <Eraser size={12} />
             </button>
           )}
           {onBotChange ? (
@@ -607,6 +663,20 @@ export function ChatPanel({
           </div>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={clearOpen}
+        title="Clear this transcript?"
+        message={`${transcriptScope === 'team' ? `The transcript for ${bot.name} in every channel` : `The transcript for ${bot.name}`} is deleted and cannot be undone. Workspace files, tasks and queued messages stay.${clearError ? ` ${clearError}` : ''}`}
+        confirmLabel="Delete transcript"
+        busy={clearing}
+        onClose={() => {
+          if (clearing) return;
+          setClearOpen(false);
+          setClearError('');
+        }}
+        onConfirm={() => void clearChat()}
+      />
     </div>
   );
 }

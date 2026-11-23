@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
+  Archive,
   Check,
+  Copy,
   Cpu,
   Database,
   Fingerprint,
@@ -21,7 +23,8 @@ import {
 import { AppShell } from '@/components/app-shell';
 import { ThemeSwitcher } from '@/components/theme-switcher';
 import { api } from '@/lib/client/api';
-import type { PublicSettings } from '@/lib/types';
+import { copyText } from '@/components/ui/context-menu';
+import type { BackupResult, PublicSettings } from '@/lib/types';
 
 function Field({
   label,
@@ -43,6 +46,13 @@ function Field({
   );
 }
 
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
 export default function SettingsPage() {
   const router = useRouter();
   const [settings, setSettings] = useState<PublicSettings | null>(null);
@@ -55,6 +65,10 @@ export default function SettingsPage() {
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
+  const [backup, setBackup] = useState<BackupResult | null>(null);
+  const [backupBusy, setBackupBusy] = useState(false);
+  const [backupError, setBackupError] = useState('');
+  const [backupCopied, setBackupCopied] = useState(false);
 
   const load = async () => {
     const result = await api<{ settings: PublicSettings }>('/api/settings');
@@ -114,6 +128,27 @@ export default function SettingsPage() {
   const signOut = async () => {
     await api('/api/auth/logout', { method: 'POST' });
     router.replace('/login');
+  };
+
+  const createBackup = async () => {
+    setBackupBusy(true);
+    setBackupError('');
+    setBackupCopied(false);
+    try {
+      const result = await api<BackupResult>('/api/backup', { method: 'POST' });
+      setBackup(result);
+    } catch (cause) {
+      setBackupError(cause instanceof Error ? cause.message : 'Could not create the backup');
+    } finally {
+      setBackupBusy(false);
+    }
+  };
+
+  const copyBackupPath = async () => {
+    if (!backup) return;
+    await copyText(backup.path);
+    setBackupCopied(true);
+    setTimeout(() => setBackupCopied(false), 1400);
   };
 
   return (
@@ -332,6 +367,69 @@ export default function SettingsPage() {
             Each bot has its own <code className="font-mono">workspaces/&lt;botId&gt;</code> directory. Deleting a bot
             removes its workspace.
           </p>
+        </section>
+
+        <section className="border-t border-line-soft pt-5">
+          <div className="mb-4 flex items-center gap-2">
+            <span className="flex size-8 items-center justify-center rounded-md bg-sky/10 text-sky">
+              <Archive size={14} />
+            </span>
+            <div>
+              <h2 className="text-[15px] font-semibold text-fog">Backup</h2>
+              <p className="text-[12.5px] text-dim">One folder with the database and workspaces</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => void createBackup()}
+            disabled={backupBusy}
+            className="btn btn-soft h-8"
+          >
+            {backupBusy ? <Loader2 size={13} className="animate-spin" /> : <Archive size={13} />}
+            {backupBusy ? 'Creating backup…' : 'Create backup'}
+          </button>
+
+          <p className="mt-2 text-[12px] leading-relaxed text-muted">
+            Writes a new folder under the data directory. Nothing is deleted, nothing is uploaded, and each
+            backup gets its own folder. Restore is manual; see <code className="font-mono">docs/backup.md</code>.
+          </p>
+
+          {backup && (
+            <div className="mt-3 rounded-lg border border-line-soft bg-ink-950 px-3 py-2.5">
+              <p className="text-[12px] text-muted">
+                Last backup · {new Date(backup.createdAt).toLocaleString()}
+              </p>
+              <button
+                type="button"
+                onClick={() => void copyBackupPath()}
+                title="Copy backup path"
+                aria-label="Copy backup path"
+                className="mt-1.5 flex w-full items-start gap-2 rounded border border-line-soft bg-ink-900 px-2 py-1.5 text-left transition hover:border-line"
+              >
+                <code className="min-w-0 flex-1 break-all font-mono text-[11.5px] text-muted">
+                  {backup.path}
+                </code>
+                {backupCopied ? (
+                  <Check size={11} className="mt-0.5 shrink-0 text-ok" />
+                ) : (
+                  <Copy size={11} className="mt-0.5 shrink-0 text-dim" />
+                )}
+              </button>
+              <p className="mt-1.5 text-[11px] text-muted">
+                {formatBytes(backup.databaseBytes)} database · {formatBytes(backup.workspaceBytes)} workspaces
+              </p>
+              <span className="sr-only" role="status">
+                {backupCopied ? 'Backup path copied' : ''}
+              </span>
+            </div>
+          )}
+
+          {backupError && (
+            <p role="alert" className="mt-2 text-[11.5px] text-danger">
+              {backupError}
+            </p>
+          )}
         </section>
 
         <section className="border-t border-line-soft pt-5">
