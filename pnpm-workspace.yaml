@@ -1,0 +1,8 @@
+packages:
+  - '.'
+
+# pnpm 11 blocks lifecycle scripts unless allowlisted. secp256k1 is a transitive
+# dependency of near-api-js; esbuild backs vitest.
+allowBuilds:
+  esbuild: true
+  secp256k1: true

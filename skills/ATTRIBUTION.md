@@ -1,0 +1,968 @@
+# Skill catalog attribution
+
+Catalog metadata and redistributable instruction files are derived from the
+AgenticSkills directory (https://agenticskills.io). Skills remain the property of their authors.
+Content is bundled only for licenses that permit redistribution. Entries with
+other or missing licenses remain source-only and are not copied into this build.
+
+## Included content
+
+- **.NET AI** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-ai
+- **.NET Core Skills** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet
+  - csharp-expert — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet
+  - csharp-refactoring — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet
+  - dotnet-breaking-changes — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet
+  - msbuild — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet
+  - setup-local-sdk — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet
+- **.NET Data** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-data
+  - create-datadriven-aspnetcore — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-data
+  - optimizing-ef-core-queries — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-data
+- **.NET Diagnostics** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-diag
+  - analyzing-dotnet-performance — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-diag
+  - android-tombstone-symbolication — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-diag
+  - apple-crash-symbolication — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-diag
+  - clr-activation-debugging — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-diag
+  - dotnet-trace-collect — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-diag
+  - dump-collect — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-diag
+  - microbenchmarking — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-diag
+- **.NET MAUI** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-maui
+  - dotnet-maui-doctor — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-maui
+  - maui-app-lifecycle — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-maui
+  - maui-collectionview — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-maui
+  - maui-data-binding — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-maui
+  - maui-dependency-injection — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-maui
+  - maui-safe-area — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-maui
+  - maui-shell-navigation — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-maui
+  - maui-theming — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-maui
+- **.NET MSBuild** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-msbuild
+  - binlog-failure-analysis — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - binlog-generation — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - build-parallelism — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - build-perf-baseline — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - build-perf-diagnostics — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - check-bin-obj-clash — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - copy-to-output-directory — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - directory-build-organization — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - eliminate-redundant-restores — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - eval-performance — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - extension-points — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - find-repeated-work-within-one-build — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - including-generated-files — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - incremental-build — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - item-management — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - msbuild-antipatterns — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - msbuild-modernization — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - property-patterns — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - resolve-project-references — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - target-authoring — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+  - troubleshoot-binlog-mcp — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-msbuild
+- **.NET NuGet** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-nuget
+- **.NET Template Engine** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-template-engine
+  - template-authoring — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-template-engine
+  - template-comparison — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-template-engine
+  - template-discovery — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-template-engine
+  - template-instantiation — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-template-engine
+  - template-smart-defaults — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-template-engine
+  - template-validation — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-template-engine
+- **.NET Test** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-test
+  - assertion-quality — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - code-testing — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - code-testing-agent — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - code-testing-extensions — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - coverage-analysis — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - crap-score — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - detect-static-dependencies — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - filter-syntax — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - find-untested-sources — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - generate-testability-wrappers — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - grade-tests — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - migrate-static-to-wrapper — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - mtp-hot-reload — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - platform-detection — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - run-tests — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - scaffold-dotnet-test-project — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - test-analysis-extensions — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - test-anti-patterns — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - test-gap-analysis — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - test-smell-detection — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - test-tagging — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - test-value-evidence — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - testability-obstacle — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+  - writing-mstest-tests — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-test
+- **.NET Upgrade** by .NET Foundation — MIT — https://agenticskills.io/skills/dotnet-upgrade
+  - dotnet-aot-compat — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-upgrade
+  - migrate-dotnet10-to-dotnet11 — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-upgrade
+  - migrate-dotnet8-to-dotnet9 — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-upgrade
+  - migrate-dotnet9-to-dotnet10 — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-upgrade
+  - migrate-nullable-references — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-upgrade
+  - thread-abort-migration — MIT — https://github.com/dotnet/skills/tree/main/plugins/dotnet-upgrade
+- **Agent Skills** by Addy Osmani — MIT — https://agenticskills.io/skills/addy-agent-skills
+  - accessibility-engineering — MIT — https://github.com/addyosmani/agent-skills
+  - api-and-interface-design — MIT — https://github.com/addyosmani/agent-skills
+  - browser-testing-with-devtools — MIT — https://github.com/addyosmani/agent-skills
+  - ci-cd-and-automation — MIT — https://github.com/addyosmani/agent-skills
+  - code-review-and-quality — MIT — https://github.com/addyosmani/agent-skills
+  - code-simplification — MIT — https://github.com/addyosmani/agent-skills
+  - constraint-driven-development — MIT — https://github.com/addyosmani/agent-skills
+  - context-engineering — MIT — https://github.com/addyosmani/agent-skills
+  - debugging-and-error-recovery — MIT — https://github.com/addyosmani/agent-skills
+  - deprecation-and-migration — MIT — https://github.com/addyosmani/agent-skills
+  - documentation-and-adrs — MIT — https://github.com/addyosmani/agent-skills
+  - doubt-driven-development — MIT — https://github.com/addyosmani/agent-skills
+  - frontend-ui-engineering — MIT — https://github.com/addyosmani/agent-skills
+  - git-workflow-and-versioning — MIT — https://github.com/addyosmani/agent-skills
+  - idea-refine — MIT — https://github.com/addyosmani/agent-skills
+  - incremental-implementation — MIT — https://github.com/addyosmani/agent-skills
+  - interview-me — MIT — https://github.com/addyosmani/agent-skills
+  - observability-and-instrumentation — MIT — https://github.com/addyosmani/agent-skills
+  - performance-optimization — MIT — https://github.com/addyosmani/agent-skills
+  - planning-and-task-breakdown — MIT — https://github.com/addyosmani/agent-skills
+  - security-and-hardening — MIT — https://github.com/addyosmani/agent-skills
+  - shipping-and-launch — MIT — https://github.com/addyosmani/agent-skills
+  - source-driven-development — MIT — https://github.com/addyosmani/agent-skills
+  - spec-driven-development — MIT — https://github.com/addyosmani/agent-skills
+  - test-driven-development — MIT — https://github.com/addyosmani/agent-skills
+  - using-agent-skills — MIT — https://github.com/addyosmani/agent-skills
+- **agent-ready** by Uğur Özpınar — MIT — https://agenticskills.io/skills/agent-ready
+- **Agents SDK** by Cloudflare — MIT — https://agenticskills.io/skills/agents-sdk
+- **AI Research Skills** by zechenzhangAGI — MIT — https://agenticskills.io/skills/ai-research-skills
+  - academic-plotting — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - ara-compiler — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - ara-research-manager — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - ara-rigor-reviewer — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - audiocraft-audio-generation — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - autogpt-agents — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - autoresearch — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - awq-quantization — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - axolotl — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - blip-2-vision-language — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - brainstorming-research-ideas — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - chroma — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - clip — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - constitutional-ai — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - creative-thinking-for-research — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - crewai-multi-agent — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - deepspeed — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - distributed-llm-pretraining-torchtitan — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - dspy — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - evaluating-code-models — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - evaluating-cosmos-policy — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - evaluating-llms-harness — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - evolving-ai-agents — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - experiment-tracking-swanlab — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - faiss — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - fine-tuning-openvla-oft — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - fine-tuning-serving-openpi — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - fine-tuning-with-trl — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - gguf-quantization — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - gptq — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - grpo-rl-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - guidance — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - hqq-quantization — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - huggingface-accelerate — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - huggingface-tokenizers — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - implementing-llms-litgpt — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - instructor — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - knowledge-distillation — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - lambda-labs-gpu-cloud — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - langchain — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - langsmith-observability — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - llama-cpp — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - llama-factory — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - llamaguard — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - llamaindex — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - llava — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - long-context — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - mamba-architecture — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - miles-rl-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - ml-paper-writing — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - ml-training-recipes — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - mlflow — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - modal-serverless-gpu — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - model-merging — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - model-pruning — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - moe-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - nanogpt — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - nemo-curator — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - nemo-evaluator-sdk — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - nemo-guardrails — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - nnsight-remote-interpretability — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - openrlhf-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - optimizing-attention-flash — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - outlines — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - peft-fine-tuning — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - phoenix-observability — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - pinecone — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - presenting-conference-talks — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - prompt-guard — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - pytorch-fsdp2 — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - pytorch-lightning — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - pyvene-interventions — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - qdrant-vector-search — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - quantizing-models-bitsandbytes — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - ray-data — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - ray-train — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - rwkv-architecture — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - segment-anything-model — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - sentence-transformers — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - sentencepiece — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - serving-llms-vllm — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - sglang — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - simpo-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - skypilot-multi-cloud-orchestration — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - slime-rl-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - sparse-autoencoder-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - speculative-decoding — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - stable-diffusion-image-generation — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - systems-paper-writing — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - tensorboard — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - tensorrt-llm — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - torchforge-rl-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - training-llms-megatron — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - transformer-lens-interpretability — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - unsloth — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - verl-rl-training — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - weights-and-biases — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+  - whisper — MIT — https://github.com/zechenzhangAGI/AI-research-SKILLs
+- **Algorithmic Art** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/algorithmic-art
+- **Analytics Tracking** by Corey Haines — MIT — https://agenticskills.io/skills/analytics-tracking
+- **Animate** by Emil Kowalski — MIT — https://agenticskills.io/skills/animate
+- **Anthropic Design Plugin** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/anthropic-design
+  - accessibility-review — Apache-2.0 — https://github.com/anthropics/knowledge-work-plugins/tree/main/design
+  - design-critique — Apache-2.0 — https://github.com/anthropics/knowledge-work-plugins/tree/main/design
+  - design-handoff — Apache-2.0 — https://github.com/anthropics/knowledge-work-plugins/tree/main/design
+  - design-system — Apache-2.0 — https://github.com/anthropics/knowledge-work-plugins/tree/main/design
+  - research-synthesis — Apache-2.0 — https://github.com/anthropics/knowledge-work-plugins/tree/main/design
+  - user-research — Apache-2.0 — https://github.com/anthropics/knowledge-work-plugins/tree/main/design
+  - ux-copy — Apache-2.0 — https://github.com/anthropics/knowledge-work-plugins/tree/main/design
+- **Audit Website** by squirrelscan — MIT — https://agenticskills.io/skills/audit-website
+- **AWS Skills** by zxkane — MIT — https://agenticskills.io/skills/aws-skills
+  - aws-agentic-ai — MIT — https://github.com/zxkane/aws-skills
+  - aws-cdk-development — MIT — https://github.com/zxkane/aws-skills
+  - aws-cost-operations — MIT — https://github.com/zxkane/aws-skills
+  - aws-mcp-setup — MIT — https://github.com/zxkane/aws-skills
+  - aws-serverless-eda — MIT — https://github.com/zxkane/aws-skills
+  - aws-sst-development — MIT — https://github.com/zxkane/aws-skills
+- **Azure App Service** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-app-service
+- **Azure Blob Storage** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-blob-storage
+- **Azure Cognitive Search** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-cognitive-search
+- **Azure Container Apps** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-container-apps
+- **Azure Cosmos DB** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-cosmos-db
+- **Azure Databricks** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-databricks
+- **Azure Developer CLI Deployment** by Microsoft — MIT — https://agenticskills.io/skills/azd-deployment
+  - applicationinsights-web-ts — MIT — https://github.com/microsoft/skills
+  - cloud-solution-architect — MIT — https://github.com/microsoft/skills
+  - continual-learning — MIT — https://github.com/microsoft/skills
+  - copilot-sdk — MIT — https://github.com/microsoft/skills
+  - debugview — MIT — https://github.com/microsoft/skills
+  - entra-agent-id — MIT — https://github.com/microsoft/skills
+  - frontend-design-review — MIT — https://github.com/microsoft/skills
+  - github-issue-creator — MIT — https://github.com/microsoft/skills
+  - kql — MIT — https://github.com/microsoft/skills
+  - mcp-builder — MIT — https://github.com/microsoft/skills
+  - microsoft-docs — MIT — https://github.com/microsoft/skills
+  - podcast-generation — MIT — https://github.com/microsoft/skills
+  - skill-creator — MIT — https://github.com/microsoft/skills
+- **Azure DevOps** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-devops
+- **Azure Functions** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-functions
+- **Azure Key Vault** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-key-vault
+- **Azure Kubernetes Service** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-kubernetes-service
+- **Azure Machine Learning** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-machine-learning
+- **Azure Monitor** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-monitor
+- **Azure Pipelines** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-pipelines
+- **Azure SQL Database** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-sql-database
+- **Azure Static Web Apps** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/azure-static-web-apps
+- **Beautiful Prose** by SHADOWPR0 — MIT — https://agenticskills.io/skills/beautiful-prose
+- **Better Auth Best Practices** by Better Auth — MIT — https://agenticskills.io/skills/better-auth
+- **Brainstorming** by obra — MIT — https://agenticskills.io/skills/brainstorming
+- **Brand Guidelines** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/brand-guidelines
+- **Build Awwwards-Quality Sites** by Meng To — MIT — https://agenticskills.io/skills/build-awwwards-quality-sites
+- **Canvas Design** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/canvas-design
+- **Claude API** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/claude-api
+- **Claude SEO** by Daniel Agrici — MIT — https://agenticskills.io/skills/claude-seo
+  - seo — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-agentic — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-audit — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-backlinks — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-bing — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-cluster — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-competitor-pages — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-content — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-content-brief — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-dataforseo — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-drift — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-ecommerce — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-flow — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-geo — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-google — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-hreflang — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-image-gen — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-images — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-local — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-maps — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-page — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-plan — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-posthog — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-programmatic — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-schema — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-shopify — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-sitemap — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-sxo — MIT — https://github.com/AgriciDaniel/claude-seo
+  - seo-technical — MIT — https://github.com/AgriciDaniel/claude-seo
+- **ClawSec** by Prompt Security — MIT — https://agenticskills.io/skills/clawsec
+- **ClickHouse Agent Skills** by ClickHouse — Apache-2.0 — https://agenticskills.io/skills/clickhouse-agent-skills
+  - chdb-datastore — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - chdb-sql — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - clickhouse-architecture-advisor — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - clickhouse-best-practices — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - clickhouse-js-node-coding — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - clickhouse-js-node-rowbinary — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - clickhouse-js-node-troubleshooting — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - clickhouse-managed-postgres-rca — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - clickstack-otel-collector — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - infra-clickhouse — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+  - infra-postgres — Apache-2.0 — https://github.com/ClickHouse/agent-skills
+- **Cloudflare Commands** by Cloudflare — MIT — https://agenticskills.io/skills/cloudflare-commands
+- **Cloudflare Deploy** by OpenAI — MIT — https://agenticskills.io/skills/cloudflare-deploy
+- **Cloudflare Durable Objects** by Cloudflare — MIT — https://agenticskills.io/skills/cloudflare-durable-objects
+- **Cloudflare Web Perf** by Cloudflare — MIT — https://agenticskills.io/skills/cloudflare-web-perf
+- **Cloudflare Wrangler** by Cloudflare — MIT — https://agenticskills.io/skills/cloudflare-wrangler
+- **Code Review** by Sentry — Apache-2.0 — https://agenticskills.io/skills/code-review
+- **Competitor Profiling** by Corey Haines — MIT — https://agenticskills.io/skills/competitor-profiling
+- **Composition Patterns** by Vercel Labs — MIT — https://agenticskills.io/skills/composition-patterns
+- **Content Strategy** by Corey Haines — MIT — https://agenticskills.io/skills/content-strategy
+- **Copy Editing** by Corey Haines — MIT — https://agenticskills.io/skills/copy-editing
+- **Copywriting** by Corey Haines — MIT — https://agenticskills.io/skills/copywriting
+- **Create Auth** by Better Auth — MIT — https://agenticskills.io/skills/create-auth
+- **D3.js Visualizations** by chrisvoncsefalvay — MIT — https://agenticskills.io/skills/claude-d3js-skill
+- **Deep Research** by sanjay3290 — Apache-2.0 — https://agenticskills.io/skills/deep-research
+- **Deploy to Vercel** by Vercel Labs — MIT — https://agenticskills.io/skills/deploy-to-vercel
+- **Designer Skills Collection** by Owl-Listener — MIT — https://agenticskills.io/skills/designer-skills
+  - a-b-test-design — MIT — https://github.com/Owl-Listener/designer-skills
+  - accessibility-audit — MIT — https://github.com/Owl-Listener/designer-skills
+  - accessibility-test-plan — MIT — https://github.com/Owl-Listener/designer-skills
+  - aesthetic-usability — MIT — https://github.com/Owl-Listener/designer-skills
+  - affinity-diagram — MIT — https://github.com/Owl-Listener/designer-skills
+  - animation-principles — MIT — https://github.com/Owl-Listener/designer-skills
+  - behavioural-analytics — MIT — https://github.com/Owl-Listener/designer-skills
+  - business-design — MIT — https://github.com/Owl-Listener/designer-skills
+  - card-sort-analysis — MIT — https://github.com/Owl-Listener/designer-skills
+  - case-study — MIT — https://github.com/Owl-Listener/designer-skills
+  - click-test-plan — MIT — https://github.com/Owl-Listener/designer-skills
+  - color-system — MIT — https://github.com/Owl-Listener/designer-skills
+  - competitive-analysis — MIT — https://github.com/Owl-Listener/designer-skills
+  - component-spec — MIT — https://github.com/Owl-Listener/designer-skills
+  - concept-selection — MIT — https://github.com/Owl-Listener/designer-skills
+  - content-strategy — MIT — https://github.com/Owl-Listener/designer-skills
+  - conversational-ux — MIT — https://github.com/Owl-Listener/designer-skills
+  - critique-affordance — MIT — https://github.com/Owl-Listener/designer-skills
+  - critique-brand-consistency — MIT — https://github.com/Owl-Listener/designer-skills
+  - critique-color — MIT — https://github.com/Owl-Listener/designer-skills
+  - critique-composition — MIT — https://github.com/Owl-Listener/designer-skills
+  - critique-information-density — MIT — https://github.com/Owl-Listener/designer-skills
+  - critique-typography — MIT — https://github.com/Owl-Listener/designer-skills
+  - critique-visual-hierarchy — MIT — https://github.com/Owl-Listener/designer-skills
+  - dark-mode-design — MIT — https://github.com/Owl-Listener/designer-skills
+  - data-visualization — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-brief — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-critique — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-debt-audit — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-impact-reporting — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-negotiation — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-principles — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-qa-checklist — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-rationale — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-review-process — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-sprint-plan — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-system-adoption — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-system-governance — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-token — MIT — https://github.com/Owl-Listener/designer-skills
+  - design-token-audit — MIT — https://github.com/Owl-Listener/designer-skills
+  - diary-study-plan — MIT — https://github.com/Owl-Listener/designer-skills
+  - documentation-template — MIT — https://github.com/Owl-Listener/designer-skills
+  - doherty-threshold — MIT — https://github.com/Owl-Listener/designer-skills
+  - empathy-map — MIT — https://github.com/Owl-Listener/designer-skills
+  - error-handling-ux — MIT — https://github.com/Owl-Listener/designer-skills
+  - experience-map — MIT — https://github.com/Owl-Listener/designer-skills
+  - feedback-patterns — MIT — https://github.com/Owl-Listener/designer-skills
+  - fitts-law — MIT — https://github.com/Owl-Listener/designer-skills
+  - form-design — MIT — https://github.com/Owl-Listener/designer-skills
+  - gesture-patterns — MIT — https://github.com/Owl-Listener/designer-skills
+  - handoff-spec — MIT — https://github.com/Owl-Listener/designer-skills
+  - heuristic-evaluation — MIT — https://github.com/Owl-Listener/designer-skills
+  - hicks-law — MIT — https://github.com/Owl-Listener/designer-skills
+  - icon-system — MIT — https://github.com/Owl-Listener/designer-skills
+  - illustration-style — MIT — https://github.com/Owl-Listener/designer-skills
+  - information-architecture — MIT — https://github.com/Owl-Listener/designer-skills
+  - interfaces-that-feel — MIT — https://github.com/Owl-Listener/designer-skills
+  - interview-script — MIT — https://github.com/Owl-Listener/designer-skills
+  - jakobs-law — MIT — https://github.com/Owl-Listener/designer-skills
+  - jobs-to-be-done — MIT — https://github.com/Owl-Listener/designer-skills
+  - journey-map — MIT — https://github.com/Owl-Listener/designer-skills
+  - law-of-closure — MIT — https://github.com/Owl-Listener/designer-skills
+  - law-of-common-region — MIT — https://github.com/Owl-Listener/designer-skills
+  - law-of-continuity — MIT — https://github.com/Owl-Listener/designer-skills
+  - law-of-figure-ground — MIT — https://github.com/Owl-Listener/designer-skills
+  - law-of-proximity — MIT — https://github.com/Owl-Listener/designer-skills
+  - law-of-similarity — MIT — https://github.com/Owl-Listener/designer-skills
+  - layout-grid — MIT — https://github.com/Owl-Listener/designer-skills
+  - loading-states — MIT — https://github.com/Owl-Listener/designer-skills
+  - localization-design — MIT — https://github.com/Owl-Listener/designer-skills
+  - metrics-definition — MIT — https://github.com/Owl-Listener/designer-skills
+  - micro-interaction-spec — MIT — https://github.com/Owl-Listener/designer-skills
+  - millers-law — MIT — https://github.com/Owl-Listener/designer-skills
+  - motion-system — MIT — https://github.com/Owl-Listener/designer-skills
+  - naming-convention — MIT — https://github.com/Owl-Listener/designer-skills
+  - navigation-patterns — MIT — https://github.com/Owl-Listener/designer-skills
+  - north-star-vision — MIT — https://github.com/Owl-Listener/designer-skills
+  - onboarding-design — MIT — https://github.com/Owl-Listener/designer-skills
+  - opportunity-framework — MIT — https://github.com/Owl-Listener/designer-skills
+  - parallel-concepts — MIT — https://github.com/Owl-Listener/designer-skills
+  - pattern-library — MIT — https://github.com/Owl-Listener/designer-skills
+  - peak-end-rule — MIT — https://github.com/Owl-Listener/designer-skills
+  - platform-conventions — MIT — https://github.com/Owl-Listener/designer-skills
+  - presentation-deck — MIT — https://github.com/Owl-Listener/designer-skills
+  - prototype-strategy — MIT — https://github.com/Owl-Listener/designer-skills
+  - qual-quant-triangulation — MIT — https://github.com/Owl-Listener/designer-skills
+  - readable-measure — MIT — https://github.com/Owl-Listener/designer-skills
+  - research-repository — MIT — https://github.com/Owl-Listener/designer-skills
+  - responsive-design — MIT — https://github.com/Owl-Listener/designer-skills
+  - search-ux — MIT — https://github.com/Owl-Listener/designer-skills
+  - serial-position-effect — MIT — https://github.com/Owl-Listener/designer-skills
+  - service-blueprint — MIT — https://github.com/Owl-Listener/designer-skills
+  - spacing-system — MIT — https://github.com/Owl-Listener/designer-skills
+  - stakeholder-alignment — MIT — https://github.com/Owl-Listener/designer-skills
+  - state-machine — MIT — https://github.com/Owl-Listener/designer-skills
+  - summarize-interview — MIT — https://github.com/Owl-Listener/designer-skills
+  - survey-design — MIT — https://github.com/Owl-Listener/designer-skills
+  - team-workflow — MIT — https://github.com/Owl-Listener/designer-skills
+  - teslers-law — MIT — https://github.com/Owl-Listener/designer-skills
+  - test-scenario — MIT — https://github.com/Owl-Listener/designer-skills
+  - theming-system — MIT — https://github.com/Owl-Listener/designer-skills
+  - typography-scale — MIT — https://github.com/Owl-Listener/designer-skills
+  - usability-test-plan — MIT — https://github.com/Owl-Listener/designer-skills
+  - user-flow-diagram — MIT — https://github.com/Owl-Listener/designer-skills
+  - user-persona — MIT — https://github.com/Owl-Listener/designer-skills
+  - ux-writing — MIT — https://github.com/Owl-Listener/designer-skills
+  - version-control-strategy — MIT — https://github.com/Owl-Listener/designer-skills
+  - visual-hierarchy — MIT — https://github.com/Owl-Listener/designer-skills
+  - von-restorff-effect — MIT — https://github.com/Owl-Listener/designer-skills
+  - wireframe-spec — MIT — https://github.com/Owl-Listener/designer-skills
+  - zeigarnik-effect — MIT — https://github.com/Owl-Listener/designer-skills
+- **Dispatching Parallel Agents** by obra — MIT — https://agenticskills.io/skills/dispatching-parallel-agents
+- **Doc Co-Authoring** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/doc-coauthoring
+- **DOCX** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/docx
+- **Email Marketing Bible** by CosmoBlk — MIT — https://agenticskills.io/skills/email-marketing-bible
+- **Emil Design Engineering** by Emil Kowalski — MIT — https://agenticskills.io/skills/emil-design-eng
+- **Emil Kowalski's Design Skills** by Emil Kowalski — MIT — https://agenticskills.io/skills/emilkowalski-skills
+  - animate — MIT — https://github.com/emilkowalski/skills
+  - animate-expo — MIT — https://github.com/emilkowalski/skills
+  - animation-performance — MIT — https://github.com/emilkowalski/skills
+  - animation-vocabulary — MIT — https://github.com/emilkowalski/skills
+  - apple-design — MIT — https://github.com/emilkowalski/skills
+  - ask-emil — MIT — https://github.com/emilkowalski/skills
+  - ask-sonner — MIT — https://github.com/emilkowalski/skills
+  - break-ui — MIT — https://github.com/emilkowalski/skills
+  - choreograph — MIT — https://github.com/emilkowalski/skills
+  - emil-design-eng — MIT — https://github.com/emilkowalski/skills
+  - find-animation-opportunities — MIT — https://github.com/emilkowalski/skills
+  - gestures — MIT — https://github.com/emilkowalski/skills
+  - improve-animations — MIT — https://github.com/emilkowalski/skills
+  - learn-taste — MIT — https://github.com/emilkowalski/skills
+  - mobile-native — MIT — https://github.com/emilkowalski/skills
+  - pick-ui-library — MIT — https://github.com/emilkowalski/skills
+  - prototype — MIT — https://github.com/emilkowalski/skills
+  - remove-animations — MIT — https://github.com/emilkowalski/skills
+  - review-animations — MIT — https://github.com/emilkowalski/skills
+  - write-swift — MIT — https://github.com/emilkowalski/skills
+- **Executing Plans** by obra — MIT — https://agenticskills.io/skills/executing-plans
+- **Expo App Design** by Expo — MIT — https://agenticskills.io/skills/expo-app-design
+- **Expo Deployment** by Expo — MIT — https://agenticskills.io/skills/expo-deployment
+- **Figma** by OpenAI — MIT — https://agenticskills.io/skills/figma
+- **Figma Implement Design** by OpenAI — MIT — https://agenticskills.io/skills/figma-implement-design
+- **Find Bugs** by Sentry — Apache-2.0 — https://agenticskills.io/skills/find-bugs
+- **Find Skills** by Vercel Labs — MIT — https://agenticskills.io/skills/find-skills
+- **Firecrawl CLI** by Firecrawl — ISC — https://agenticskills.io/skills/firecrawl-cli
+- **Frontend Design** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/frontend-design
+- **Frontend Slides** by zarazhangrui — MIT — https://agenticskills.io/skills/frontend-slides
+- **GEO Optimizer** by Auriti Labs — MIT — https://agenticskills.io/skills/geo-optimizer
+- **GEO SEO Skills** by zubair-trabzada — MIT — https://agenticskills.io/skills/geo-seo-claude
+  - geo — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-audit — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-brand-mentions — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-citability — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-compare — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-content — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-crawlers — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-llmstxt — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-platform-optimizer — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-proposal — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-prospect — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-report — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-report-pdf — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-schema — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-technical — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+  - geo-update — MIT — https://github.com/zubair-trabzada/geo-seo-claude
+- **GH Address Comments** by OpenAI — MIT — https://agenticskills.io/skills/gh-address-comments
+- **GH Fix CI** by OpenAI — MIT — https://agenticskills.io/skills/gh-fix-ci
+- **GhostPaw Affinity** by GhostPaw — MIT — https://agenticskills.io/skills/ghostpaw-affinity
+- **GitHub Actions for React Native** by Callstack — MIT — https://agenticskills.io/skills/react-native-github-actions
+- **Hugging Face CLI** by Hugging Face — Apache-2.0 — https://agenticskills.io/skills/hugging-face-cli
+- **Hugging Face Datasets** by Hugging Face — Apache-2.0 — https://agenticskills.io/skills/hugging-face-datasets
+- **Hugging Face Evaluation** by Hugging Face — Apache-2.0 — https://agenticskills.io/skills/hugging-face-evaluation
+- **Hugging Face Model Trainer** by Hugging Face — Apache-2.0 — https://agenticskills.io/skills/hugging-face-model-trainer
+- **Hugging Face TrackIO** by Hugging Face — Apache-2.0 — https://agenticskills.io/skills/hugging-face-trackio
+- **Humanizer** by blader — MIT — https://agenticskills.io/skills/humanizer
+- **ImageGen** by OpenAI — MIT — https://agenticskills.io/skills/imagegen
+- **Impeccable** by Paul Bakaus — Apache-2.0 — https://agenticskills.io/skills/impeccable
+- **Interface Review** by Jakub Krehel — MIT — https://agenticskills.io/skills/interface-review
+- **Internal Comms** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/internal-comms
+- **iOS Simulator Skill** by conorluddy — MIT — https://agenticskills.io/skills/ios-simulator-skill
+- **Jakub Krehel's Interface Skills** by Jakub Krehel — MIT — https://agenticskills.io/skills/jakub-krehel-skills
+  - afk — MIT — https://github.com/jakubkrehel/skills
+  - better-accessibility — MIT — https://github.com/jakubkrehel/skills
+  - better-colors — MIT — https://github.com/jakubkrehel/skills
+  - better-interface — MIT — https://github.com/jakubkrehel/skills
+  - better-layout — MIT — https://github.com/jakubkrehel/skills
+  - better-motion — MIT — https://github.com/jakubkrehel/skills
+  - better-typography — MIT — https://github.com/jakubkrehel/skills
+  - better-ui — MIT — https://github.com/jakubkrehel/skills
+  - better-writing — MIT — https://github.com/jakubkrehel/skills
+  - break — MIT — https://github.com/jakubkrehel/skills
+  - build-design — MIT — https://github.com/jakubkrehel/skills
+  - explain-interface — MIT — https://github.com/jakubkrehel/skills
+  - interface-review — MIT — https://github.com/jakubkrehel/skills
+  - state-machine — MIT — https://github.com/jakubkrehel/skills
+  - upskill — MIT — https://github.com/jakubkrehel/skills
+  - variant — MIT — https://github.com/jakubkrehel/skills
+- **Jupyter Notebook** by OpenAI — MIT — https://agenticskills.io/skills/jupyter-notebook
+- **Kreuzberg** by kreuzberg-dev — MIT — https://agenticskills.io/skills/kreuzberg
+  - xberg — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-batch-extraction — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-chunking — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-keywords — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-tables — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-with-ocr — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-picking-a-format — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-batch-extraction — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-chunking — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-keywords — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-tables — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-with-ocr — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-picking-a-format — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-batch-extraction — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-chunking — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-keywords — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-tables — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-with-ocr — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-picking-a-format — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-batch-extraction — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-chunking — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-keywords — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-tables — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-with-ocr — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-picking-a-format — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-batch-extraction — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-chunking — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-keywords — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-tables — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-with-ocr — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-picking-a-format — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-batch-extraction — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-chunking — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-keywords — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-tables — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-with-ocr — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-picking-a-format — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-batch-extraction — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-chunking — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-keywords — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-tables — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-extracting-with-ocr — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+  - xberg-picking-a-format — MIT — https://github.com/kreuzberg-dev/kreuzberg/tree/main/plugin
+- **Landing Page Design** by Elaya Design — MIT — https://agenticskills.io/skills/landing-page-design
+- **Last 30 Days** by mvanhorn — MIT — https://agenticskills.io/skills/last30days
+- **Launch Strategy** by Corey Haines — MIT — https://agenticskills.io/skills/launch-strategy
+- **Linear** by OpenAI — MIT — https://agenticskills.io/skills/linear
+- **Loki Mode** by asklokesh — MIT — https://agenticskills.io/skills/loki-mode
+- **Marketing Ideas** by Corey Haines — MIT — https://agenticskills.io/skills/marketing-ideas
+- **Marketing Psychology** by Corey Haines — MIT — https://agenticskills.io/skills/marketing-psychology
+- **Marketing Skills** by Corey Haines — MIT — https://agenticskills.io/skills/marketing-skills
+  - ab-testing — MIT — https://github.com/coreyhaines31/marketingskills
+  - ad-creative — MIT — https://github.com/coreyhaines31/marketingskills
+  - ads — MIT — https://github.com/coreyhaines31/marketingskills
+  - ai-seo — MIT — https://github.com/coreyhaines31/marketingskills
+  - analytics — MIT — https://github.com/coreyhaines31/marketingskills
+  - aso — MIT — https://github.com/coreyhaines31/marketingskills
+  - attribution — MIT — https://github.com/coreyhaines31/marketingskills
+  - churn-prevention — MIT — https://github.com/coreyhaines31/marketingskills
+  - co-marketing — MIT — https://github.com/coreyhaines31/marketingskills
+  - cold-email — MIT — https://github.com/coreyhaines31/marketingskills
+  - community-marketing — MIT — https://github.com/coreyhaines31/marketingskills
+  - competitor-profiling — MIT — https://github.com/coreyhaines31/marketingskills
+  - competitors — MIT — https://github.com/coreyhaines31/marketingskills
+  - content-strategy — MIT — https://github.com/coreyhaines31/marketingskills
+  - conversion-tracking — MIT — https://github.com/coreyhaines31/marketingskills
+  - copy-editing — MIT — https://github.com/coreyhaines31/marketingskills
+  - copywriting — MIT — https://github.com/coreyhaines31/marketingskills
+  - cro — MIT — https://github.com/coreyhaines31/marketingskills
+  - customer-research — MIT — https://github.com/coreyhaines31/marketingskills
+  - directory-submissions — MIT — https://github.com/coreyhaines31/marketingskills
+  - emails — MIT — https://github.com/coreyhaines31/marketingskills
+  - events — MIT — https://github.com/coreyhaines31/marketingskills
+  - free-tools — MIT — https://github.com/coreyhaines31/marketingskills
+  - image — MIT — https://github.com/coreyhaines31/marketingskills
+  - influencer-marketing — MIT — https://github.com/coreyhaines31/marketingskills
+  - launch — MIT — https://github.com/coreyhaines31/marketingskills
+  - lead-magnets — MIT — https://github.com/coreyhaines31/marketingskills
+  - link-building — MIT — https://github.com/coreyhaines31/marketingskills
+  - marketing-council — MIT — https://github.com/coreyhaines31/marketingskills
+  - marketing-ideas — MIT — https://github.com/coreyhaines31/marketingskills
+  - marketing-loops — MIT — https://github.com/coreyhaines31/marketingskills
+  - marketing-plan — MIT — https://github.com/coreyhaines31/marketingskills
+  - marketing-psychology — MIT — https://github.com/coreyhaines31/marketingskills
+  - offers — MIT — https://github.com/coreyhaines31/marketingskills
+  - onboarding — MIT — https://github.com/coreyhaines31/marketingskills
+  - paywalls — MIT — https://github.com/coreyhaines31/marketingskills
+  - popups — MIT — https://github.com/coreyhaines31/marketingskills
+  - pricing — MIT — https://github.com/coreyhaines31/marketingskills
+  - product-marketing — MIT — https://github.com/coreyhaines31/marketingskills
+  - programmatic-seo — MIT — https://github.com/coreyhaines31/marketingskills
+  - prospecting — MIT — https://github.com/coreyhaines31/marketingskills
+  - public-relations — MIT — https://github.com/coreyhaines31/marketingskills
+  - referrals — MIT — https://github.com/coreyhaines31/marketingskills
+  - reverse-engineer-marketing — MIT — https://github.com/coreyhaines31/marketingskills
+  - revops — MIT — https://github.com/coreyhaines31/marketingskills
+  - sales-enablement — MIT — https://github.com/coreyhaines31/marketingskills
+  - schema — MIT — https://github.com/coreyhaines31/marketingskills
+  - seo-audit — MIT — https://github.com/coreyhaines31/marketingskills
+  - signup — MIT — https://github.com/coreyhaines31/marketingskills
+  - site-architecture — MIT — https://github.com/coreyhaines31/marketingskills
+  - sms — MIT — https://github.com/coreyhaines31/marketingskills
+  - social — MIT — https://github.com/coreyhaines31/marketingskills
+  - video — MIT — https://github.com/coreyhaines31/marketingskills
+- **MCP Builder** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/mcp-builder
+- **Microsoft Foundry** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/microsoft-foundry
+- **Microsoft Foundry Classic** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/microsoft-foundry-classic
+- **Microsoft Foundry Local** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/microsoft-foundry-local
+- **Microsoft Foundry Tools** by Microsoft — CC-BY-4.0 — https://agenticskills.io/skills/microsoft-foundry-tools
+- **NanoBanana PPT Skills** by op7418 — MIT — https://agenticskills.io/skills/nanobanana-ppt-skills
+- **Netlify Deploy** by OpenAI — MIT — https://agenticskills.io/skills/netlify-deploy
+- **Notion Knowledge Capture** by OpenAI — MIT — https://agenticskills.io/skills/notion-knowledge-capture
+- **Nutrient Agent Skill** by PSPDFKit Labs — MIT — https://agenticskills.io/skills/nutrient-agent-skill
+- **OpenAI Docs** by OpenAI — MIT — https://agenticskills.io/skills/openai-docs
+- **OpenAI PDF** by OpenAI — MIT — https://agenticskills.io/skills/openai-pdf
+- **Page CRO** by Corey Haines — MIT — https://agenticskills.io/skills/page-cro
+- **PDF** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/pdf
+- **Planning With Files** by Othman Adi — MIT — https://agenticskills.io/skills/planning-with-files
+  - planning-with-files — MIT — https://github.com/OthmanAdi/planning-with-files
+  - planning-with-files-ar — MIT — https://github.com/OthmanAdi/planning-with-files
+  - planning-with-files-de — MIT — https://github.com/OthmanAdi/planning-with-files
+  - planning-with-files-es — MIT — https://github.com/OthmanAdi/planning-with-files
+  - planning-with-files-zh — MIT — https://github.com/OthmanAdi/planning-with-files
+  - planning-with-files-zht — MIT — https://github.com/OthmanAdi/planning-with-files
+- **Platform Design Skills** by ehmo — MIT — https://agenticskills.io/skills/platform-design-skills
+  - android-design-guidelines — MIT — https://github.com/ehmo/platform-design-skills
+  - ios-design-guidelines — MIT — https://github.com/ehmo/platform-design-skills
+  - ipados-design-guidelines — MIT — https://github.com/ehmo/platform-design-skills
+  - macos-design-guidelines — MIT — https://github.com/ehmo/platform-design-skills
+  - tvos-design-guidelines — MIT — https://github.com/ehmo/platform-design-skills
+  - visionos-design-guidelines — MIT — https://github.com/ehmo/platform-design-skills
+  - watchos-design-guidelines — MIT — https://github.com/ehmo/platform-design-skills
+  - web-design-guidelines — MIT — https://github.com/ehmo/platform-design-skills
+- **Playwright Skill** by lackeyjb — MIT — https://agenticskills.io/skills/playwright-skill
+- **Postgres** by sanjay3290 — MIT — https://agenticskills.io/skills/postgres
+- **PPTX** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/pptx
+- **Pricing Strategy** by Corey Haines — MIT — https://agenticskills.io/skills/pricing-strategy
+- **Product Marketing Context** by Corey Haines — MIT — https://agenticskills.io/skills/product-marketing-context
+- **Programmatic SEO** by Corey Haines — MIT — https://agenticskills.io/skills/programmatic-seo
+- **PyPICT Skill** by omkamal — MIT — https://agenticskills.io/skills/pypict-skill
+- **REA** by morluto — MIT — https://agenticskills.io/skills/rea
+  - rea-analysis-optimization — MIT — https://github.com/morluto/rea
+  - rea-changelog-update — MIT — https://github.com/morluto/rea
+  - rea-ci-tests-audit — MIT — https://github.com/morluto/rea
+  - rea-tool-design — MIT — https://github.com/morluto/rea
+  - reverse-engineer-anything — MIT — https://github.com/morluto/rea
+- **React Best Practices** by Vercel Labs — MIT — https://agenticskills.io/skills/react-best-practices
+- **React Native Best Practices** by Callstack — MIT — https://agenticskills.io/skills/react-native-best-practices
+- **React Native Brownfield Migration** by Callstack — MIT — https://agenticskills.io/skills/react-native-brownfield-migration
+- **React Native Skills** by Vercel Labs — MIT — https://agenticskills.io/skills/react-native-skills
+- **React View Transitions** by Vercel Labs — MIT — https://agenticskills.io/skills/react-view-transitions
+- **Receiving Code Review** by obra — MIT — https://agenticskills.io/skills/receiving-code-review
+- **Recursive Decomposition** by massimodeluisa — MIT — https://agenticskills.io/skills/recursive-decomposition
+- **Remotion Best Practices** by Remotion — MIT — https://agenticskills.io/skills/remotion-best-practices
+- **Render Deploy** by OpenAI — MIT — https://agenticskills.io/skills/render-deploy
+- **Requesting Code Review** by obra — MIT — https://agenticskills.io/skills/requesting-code-review
+- **Resend Agent Skills** by Resend — MIT — https://agenticskills.io/skills/resend-skills
+- **Sanity Best Practices** by Sanity — MIT — https://agenticskills.io/skills/sanity-best-practices
+- **Schema Markup** by Corey Haines — MIT — https://agenticskills.io/skills/schema-markup
+- **Scientific Skills** by K-Dense-AI — MIT — https://agenticskills.io/skills/claude-scientific-skills
+  - 13c-metabolic-flux — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - adaptyv — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - aeon — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - alphagenome — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - analytical-method-validation — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - anndata — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - arbor — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - arboreto — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - astropy — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - autoskill — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - benchling-integration — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - bgpt-paper-search — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - bids — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - biopython — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - bioservices — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - bulk-rnaseq — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - cantera — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - cellprofiler — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - cellxgene-census — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - cirq — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - citation-management — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - clinical-decision-support — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - clinical-reports — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - cobrapy — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - consciousness-council — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - dask — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - database-lookup — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - datalad — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - datamol — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - deepchem — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - deepspot-m — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - deeptools — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - depmap — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - dhdna-profiler — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - diffdock — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - dnanexus-integration — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - esm — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - etetoolkit — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - exa-search — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - experimental-design — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - exploratory-data-analysis — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - fictiv — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - flowio — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - flowkit — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - fluidsim — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - folklore-variant-evidence — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - generate-image — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - geniml — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - genomic-coordinates — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - genomic-intelligence — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - geomaster — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - geopandas — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - get-available-resources — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - gget — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - ginkgo-cloud-lab — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - glycoengineering — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - gtars — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - histolab — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - hugging-science — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - hypogenic — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - hypothesis-generation — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - imaging-data-commons — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - infographics — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - iso-standards-readiness — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - lab-hardware-cad — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - labarchive-integration — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - lamindb — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - latchbio-integration — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - latex-posters — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - liteparse — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - literature-review — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - mageck — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - marine-carbonate-chemistry — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - markdown-mermaid-writing — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - market-research-reports — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - markitdown — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - matchms — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - matlab — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - matplotlib — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - medchem — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - modal — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - molecular-dynamics — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - molfeat — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - ncats-arax — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - networkx — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - neurokit2 — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - neuropixels-analysis — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - nextflow — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - nmrglue — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - nwb-conversion — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - omero-integration — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - onekgpd — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - ontology-term-resolution — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - open-notebook — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - openpiv — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - opentrons-integration — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - optimize-for-gpu — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pacsomatic — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - paper-lookup — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - paperclip — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - paperzilla — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - parallel-web — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pathml — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pathogen-variant-surveillance — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pathway-enrichment — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - peer-review — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pennylane — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - phylogenetics — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pi-agent — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pkpd-modeling — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - polars — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - polars-bio — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pptx-posters — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - primekg — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - primer-design — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - protocolsio-integration — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pufferlib — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pybamm — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pycalphad — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pydeseq2 — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pydicom — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pyhealth — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pylabrobot — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pymatgen — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pymc — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pymoo — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pyopenms — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pysam — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pytdc — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pytorch-lightning — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - pyzotero — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - qiime2-amplicon — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - qiskit — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - qutip — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - rdkit — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - relion — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - relsa-severity-assessment — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - research-grants — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - research-lookup — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - rowan — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scanpy — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scholar-evaluation — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scientific-brainstorming — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scientific-critical-thinking — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scientific-schematics — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scientific-slides — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scientific-visualization — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scientific-writing — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scikit-bio — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scikit-learn — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scikit-survival — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scvelo — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - scvi-tools — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - seaborn — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - shap — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - simpy — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - stable-baselines3 — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - statistical-analysis — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - statistical-power — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - statsmodels — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - sympy — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - tamarind — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - tellurium — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - tiledbvcf — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - timesfm-forecasting — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - torch-geometric — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - torchdrug — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - transformers — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - treatment-plans — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - umap-learn — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - uncertainty-and-units — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - usfiscaldata — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - vaex — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - venue-templates — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - waypoint-bio — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - what-if-oracle — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+  - zarr-python — MIT — https://github.com/K-Dense-AI/claude-scientific-skills
+- **Security Best Practices** by OpenAI — MIT — https://agenticskills.io/skills/security-best-practices
+- **Security Threat Model** by OpenAI — MIT — https://agenticskills.io/skills/security-threat-model
+- **Sentry Skill** by OpenAI — MIT — https://agenticskills.io/skills/sentry-skill
+- **SEO & AEO Best Practices** by Sanity — MIT — https://agenticskills.io/skills/seo-aeo-best-practices
+- **SEO Audit** by Corey Haines — MIT — https://agenticskills.io/skills/seo-audit
+- **SEOmator SEO Audit** by SEOmator — MIT — https://agenticskills.io/skills/seomator-seo-audit
+- **shadcn/ui** by shadcn — MIT — https://agenticskills.io/skills/shadcn
+- **SigmaStudioz Visualizer** by Lex from SigmaStudioz — MIT — https://agenticskills.io/skills/visualizer
+- **Skill Creator** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/skill-creator
+- **Skill Seekers** by yusufkaraaslan — MIT — https://agenticskills.io/skills/skill-seekers
+- **Slack GIF Creator** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/slack-gif-creator
+- **Social Content** by Corey Haines — MIT — https://agenticskills.io/skills/social-content
+- **Social Media Skills** by Charlie Hills — MIT — https://agenticskills.io/skills/social-media-skills
+  - analytics-dashboard — MIT — https://github.com/charlie947/social-media-skills
+  - content-matrix — MIT — https://github.com/charlie947/social-media-skills
+  - gemini-carousel — MIT — https://github.com/charlie947/social-media-skills
+  - gemini-infographic — MIT — https://github.com/charlie947/social-media-skills
+  - graphic-designer — MIT — https://github.com/charlie947/social-media-skills
+  - hook-generator — MIT — https://github.com/charlie947/social-media-skills
+  - newsletter-voice — MIT — https://github.com/charlie947/social-media-skills
+  - niche-research — MIT — https://github.com/charlie947/social-media-skills
+  - pinned-comment — MIT — https://github.com/charlie947/social-media-skills
+  - post-formatter — MIT — https://github.com/charlie947/social-media-skills
+  - post-scorer — MIT — https://github.com/charlie947/social-media-skills
+  - post-writer — MIT — https://github.com/charlie947/social-media-skills
+  - profile-optimizer — MIT — https://github.com/charlie947/social-media-skills
+  - quote-post — MIT — https://github.com/charlie947/social-media-skills
+  - reels-scripting — MIT — https://github.com/charlie947/social-media-skills
+  - voice-builder — MIT — https://github.com/charlie947/social-media-skills
+  - youtube-thumbnail — MIT — https://github.com/charlie947/social-media-skills
+- **Subagent-Driven Development** by obra — MIT — https://agenticskills.io/skills/subagent-driven-development
+- **Supabase Postgres Best Practices** by Supabase — MIT — https://agenticskills.io/skills/supabase-postgres
+- **SwiftUI Expert Skill** by AvdLee — MIT — https://agenticskills.io/skills/swiftui-expert-skill
+- **Systematic Debugging** by obra — MIT — https://agenticskills.io/skills/systematic-debugging
+- **Tailwind Design System** by wshobson — MIT — https://agenticskills.io/skills/tailwind-design-system
+- **Taste Skill** by Leonxlnx — MIT — https://agenticskills.io/skills/taste-skill
+- **Terraform Code Generation** by HashiCorp — MPL-2.0 — https://agenticskills.io/skills/terraform-code-generation
+- **Terraform Module Generation** by HashiCorp — MPL-2.0 — https://agenticskills.io/skills/terraform-module-generation
+- **Terraform Provider Development** by HashiCorp — MPL-2.0 — https://agenticskills.io/skills/terraform-provider-development
+- **Terraform Skill** by Anton Babenko — MIT — https://agenticskills.io/skills/terraform-skill
+- **Test-Driven Development** by obra — MIT — https://agenticskills.io/skills/test-driven-development
+- **Theme Factory** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/theme-factory
+- **Three.js Skills** by CloudAI-X — MIT — https://agenticskills.io/skills/threejs-skills
+  - threejs-animation — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-asset-pipeline — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-fundamentals — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-geometry — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-interaction — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-lighting — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-loaders — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-materials — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-performance — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-postprocessing — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-react-three-fiber — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-shaders — MIT — https://github.com/CloudAI-X/threejs-skills
+  - threejs-textures — MIT — https://github.com/CloudAI-X/threejs-skills
+- **Tinybird Best Practices** by Tinybird — MIT — https://agenticskills.io/skills/tinybird-best-practices
+- **UI Skills** by ibelick — MIT — https://agenticskills.io/skills/ui-skills
+  - baseline-ui — MIT — https://github.com/ibelick/ui-skills
+  - component-canvas — MIT — https://github.com/ibelick/ui-skills
+  - create-canvas — MIT — https://github.com/ibelick/ui-skills
+  - create-design-md — MIT — https://github.com/ibelick/ui-skills
+  - device-frames — MIT — https://github.com/ibelick/ui-skills
+  - fixing-accessibility — MIT — https://github.com/ibelick/ui-skills
+  - fixing-metadata — MIT — https://github.com/ibelick/ui-skills
+  - fixing-motion-performance — MIT — https://github.com/ibelick/ui-skills
+  - improve-ui — MIT — https://github.com/ibelick/ui-skills
+  - ui-skills-root — MIT — https://github.com/ibelick/ui-skills
+- **UI/UX Pro Max** by nextlevelbuilder — MIT — https://agenticskills.io/skills/ui-ux-pro-max
+- **Upgrading Expo** by Expo — MIT — https://agenticskills.io/skills/upgrading-expo
+- **Upgrading React Native** by Callstack — MIT — https://agenticskills.io/skills/upgrading-react-native
+- **Using Git Worktrees** by obra — MIT — https://agenticskills.io/skills/using-git-worktrees
+- **Using Neon** by Neon — MIT — https://agenticskills.io/skills/using-neon
+- **Using Superpowers** by obra — MIT — https://agenticskills.io/skills/using-superpowers
+- **Varlock** by wrsmith108 — MIT — https://agenticskills.io/skills/varlock-claude-skill
+- **Vercel CLI with Tokens** by Vercel Labs — MIT — https://agenticskills.io/skills/vercel-cli-with-tokens
+- **Verification Before Completion** by obra — MIT — https://agenticskills.io/skills/verification-before-completion
+- **Web App Testing** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/webapp-testing
+- **Web Artifacts Builder** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/web-artifacts-builder
+- **Web Design Engineer** by ConardLi — MIT — https://agenticskills.io/skills/web-design-engineer
+- **Web Design Guidelines** by Vercel Labs — MIT — https://agenticskills.io/skills/web-design-guidelines
+- **WordPress Block Development** by Automattic — MIT — https://agenticskills.io/skills/wordpress-block-development
+- **WordPress Block Themes** by Automattic — MIT — https://agenticskills.io/skills/wordpress-block-themes
+- **Writing Plans** by obra — MIT — https://agenticskills.io/skills/writing-plans
+- **X Article Publisher** by wshuyi — MIT — https://agenticskills.io/skills/x-article-publisher
+- **XLSX** by Anthropic — Apache-2.0 — https://agenticskills.io/skills/xlsx
