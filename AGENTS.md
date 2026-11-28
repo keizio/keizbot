@@ -1,7 +1,7 @@
 # keizbot
 
 Local-first desktop app for a crew of AI bots. Tauri 2 shell + Next.js 16 UI +
-Mastra agents + SQLite. NEAR AI (or any OpenAI-compatible endpoint). NEAR wallet
+Mastra agents + SQLite. Any OpenAI-compatible endpoint. NEAR wallet
 (NEP-413) and passkey (WebAuthn PRF) sign-in. No hosted backend.
 
 ## Runtime model (read first)
@@ -203,8 +203,8 @@ pnpm skills:check        # validate catalog, licenses and seed files
   and close over the bot id; never accept a bot id from model input.
 - **Mastra imports are subpaths**: `@mastra/core/agent` and `@mastra/core/tools`.
   The package root exports only `Mastra`. A model is
-  `{ id: 'nearai/<model>', url, apiKey }`; the first segment is stripped before
-  the provider call, so keep the `nearai/` prefix.
+  `{ id: '<provider>/<model>', url, apiKey }`; the first segment is stripped
+  before the provider call.
 - **We own message persistence, not Mastra Memory.** There is no memory store and
   no duplicate thread table. If you add Memory, migrate deliberately; two stores
   will drift.

@@ -67,7 +67,7 @@ same `ensureColumn` migration path; no backfill is needed because old rows have
 no usage.
 
 **Cost is deliberately not stored.** keizbot has no offline price table, and
-NEAR AI pricing is not in the repo. A guessed cost would be worse than none.
+hosted model pricing is not in the repo. A guessed cost would be worse than none.
 Tokens plus `provider` and `model_id` are enough to price a run later against a
 table the operator trusts.
 

@@ -53,7 +53,6 @@ mode is the default.
 - NEP-413 Borsh `[tag 2^31+413][message][nonce:32][recipient][Option<callback>]`.
 - Passkey PRF → HKDF(credentialId) → AES-GCM wrap a 32-byte ed25519 seed.
 - The PRF output never reaches the server; the server stores only the wrap.
-- NEAR AI as an OpenAI-compatible endpoint with the `nearai/` model prefix.
 - Mastra `Agent` with per-bot tools and a streamed tool loop.
 
 Dropped: NestJS, Mongo, RBAC, org scoping, BullMQ, Redis. keizbot is a

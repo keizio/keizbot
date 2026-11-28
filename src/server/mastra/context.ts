@@ -39,7 +39,7 @@ export interface CompactionResult {
 
 /** Context window for a provider. Conservative when unknown. */
 export function contextWindowFor(bot: Pick<Bot, 'provider'>): number {
-  if (bot.provider === 'nearai' || bot.provider === 'openai') return 128_000;
+  if (bot.provider === 'openai') return 128_000;
   if (bot.provider === 'custom') return 32_000;
   return 16_000;
 }

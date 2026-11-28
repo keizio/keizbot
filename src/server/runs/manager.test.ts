@@ -197,13 +197,13 @@ describe('background run manager', () => {
   });  it('records provider, model and token usage on the run row', () => {
     const run = createRun(bot.id);
     recordRunUsage(run.id, {
-      provider: 'nearai',
-      modelId: 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017',
+      provider: 'openai',
+      modelId: 'openai/gpt-4.1-mini',
       usage: { inputTokens: 900, outputTokens: 100, totalTokens: 1000 },
     });
     finishRun(run.id, 'done', 'finished');
     const stored = getRun(run.id);
-    expect(stored?.provider).toBe('nearai');
+    expect(stored?.provider).toBe('openai');
     expect(stored?.usage).toEqual({ inputTokens: 900, outputTokens: 100, totalTokens: 1000 });
     expect(stored?.status).toBe('done');
   });

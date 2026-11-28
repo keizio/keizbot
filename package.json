@@ -2,7 +2,7 @@
   "name": "keizbot",
   "version": "0.1.0",
   "private": true,
-  "description": "Local-first desktop workspace for a team of AI bots. Tauri 2 + Next.js + Mastra + NEAR AI.",
+  "description": "Local-first desktop workspace for a team of AI bots. Tauri 2 + Next.js + Mastra.",
   "packageManager": "pnpm@11.9.0",
   "engines": {
     "node": ">=22.5.0"

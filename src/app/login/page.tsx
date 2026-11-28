@@ -208,7 +208,7 @@ export default function LoginPage() {
 
         <div className="mx-auto flex w-full max-w-[500px] flex-col gap-4 py-10">
           <div>
-            <p className="font-mono text-[11px] text-dim">local-first · NEAR AI · Tauri</p>
+            <p className="font-mono text-[11px] text-dim">local-first · Tauri</p>
             <h1 className="mt-2 text-[25px] font-semibold leading-[1.14] tracking-[-0.035em] text-fog xl:text-[29px]">
               Local teammates.
               <br />
@@ -301,7 +301,7 @@ export default function LoginPage() {
         </div>
 
         <p className="text-[11px] text-dim">
-          Tauri, Next.js, Mastra and NEAR AI. Everything stays on this machine.
+          Tauri, Next.js and Mastra. Everything stays on this machine.
         </p>
       </section>
 

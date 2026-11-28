@@ -291,6 +291,18 @@ function ensureColumn(
   }
 }
 
+export function migrateProviders(database: DatabaseSync): void {
+  // NEAR AI was removed as a provider. Move any bot that still points at it to
+  // the OpenAI-compatible default; a nearai/ model id is meaningless elsewhere.
+  database
+    .prepare(
+      `UPDATE bots
+       SET provider = 'openai', model = 'gpt-4.1-mini', base_url = ''
+       WHERE provider = 'nearai'`,
+    )
+    .run();
+}
+
 function connect(): DatabaseSync {
   fs.mkdirSync(dataDir(), { recursive: true });
   const file = path.join(dataDir(), 'keizbot.db');
@@ -323,6 +335,7 @@ function connect(): DatabaseSync {
   ensureColumn(db, 'bot_message_queue', 'handoff_depth', 'handoff_depth INTEGER NOT NULL DEFAULT 0');
   ensureColumn(db, 'agent_mail', 'wake_allowed', 'wake_allowed INTEGER NOT NULL DEFAULT 1');
   ensureColumn(db, 'messages', 'attachments', "attachments TEXT NOT NULL DEFAULT '[]'");
+  migrateProviders(db);
   migrateChannels(db);
   return db;
 }

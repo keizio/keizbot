@@ -36,7 +36,6 @@ interface Overview {
 }
 
 interface ProviderView {
-  nearaiKeySet: boolean;
   openaiKeySet: boolean;
 }
 
@@ -313,7 +312,7 @@ export default function HomePage() {
                         <div className="hidden min-w-0 lg:block">
                           <p className="truncate text-[11px] text-muted">{bot.provider}</p>
                           <p className="truncate font-mono text-[11px] text-dim">
-                            {bot.model.replace(/^nearai\//, '').split('/').pop()}
+                            {bot.model.replace(/^[^/]+\//, '').split('/').pop()}
                           </p>
                         </div>
                         <p className="hidden truncate text-[11px] text-muted lg:block">{bot.activity}</p>
@@ -425,12 +424,6 @@ export default function HomePage() {
                 }
               />
               <dl className="border-y border-line-soft py-1.5 text-[11px]">
-                <div className="flex items-center justify-between py-1">
-                  <dt className="text-muted">NEAR AI</dt>
-                  <dd className={providers?.nearaiKeySet ? 'text-ok' : 'text-dim'}>
-                    {providers?.nearaiKeySet ? 'key set' : 'no key'}
-                  </dd>
-                </div>
                 <div className="flex items-center justify-between py-1">
                   <dt className="text-muted">OpenAI-compatible</dt>
                   <dd className={providers?.openaiKeySet ? 'text-ok' : 'text-dim'}>

@@ -325,11 +325,7 @@ export function ChatPanel({
             />
           ) : (
             <span className="chip">
-              {providerLabel === 'offline'
-                ? 'offline'
-                : bot.provider === 'nearai'
-                  ? 'NEAR AI'
-                  : bot.provider}
+              {providerLabel === 'offline' ? 'offline' : bot.provider}
             </span>
           )}
         </span>

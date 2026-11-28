@@ -28,6 +28,6 @@
     ],
     "category": "DeveloperTool",
     "shortDescription": "Your local AI crew",
-    "longDescription": "A local-first desktop workspace for a team of AI bots. Each bot has an SVG identity, its own workspace, terminal and file tools, a task board and live state. Models run through NEAR AI or any OpenAI-compatible endpoint; sign-in uses NEAR wallets or passkeys."
+    "longDescription": "A local-first desktop workspace for a team of AI bots. Each bot has an SVG identity, its own workspace, terminal and file tools, a task board and live state. Models run through any OpenAI-compatible endpoint; sign-in uses NEAR wallets or passkeys."
   }
 }

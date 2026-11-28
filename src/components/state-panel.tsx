@@ -369,7 +369,7 @@ export function StatePanel({
           >
             <dt className="text-dim">model</dt>
             <dd className="max-w-[190px] truncate font-mono text-muted" title={bot.model}>
-              {bot.model.replace(/^nearai\//, '')}
+              {bot.model.replace(/^[^/]+\//, '')}
             </dd>
           </div>
           <div className="flex justify-between gap-3">

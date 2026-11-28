@@ -17,8 +17,8 @@ function settingSecret(key: string): string {
 function withProvider(provider: string, model: string): `${string}/${string}` {
   const clean = model.trim();
   if (clean.startsWith(`${provider}/`)) return clean as `${string}/${string}`;
-  // Mastra treats the first path segment as the provider label. For NEAR AI the
-  // prefix is `nearai/` and the remainder is the actual model id.
+  // Mastra treats the first path segment as the provider label. Keep the
+  // remainder as the actual model id.
   return `${provider}/${clean}` as `${string}/${string}`;
 }
 
@@ -30,30 +30,6 @@ export function resolveModel(bot: Bot): ResolvedModel {
       providerLabel: 'local',
       modelId: 'keizbot-offline',
       config: null,
-    };
-  }
-
-  if (bot.provider === 'nearai') {
-    const apiKey = settingSecret('nearai_api_key') || process.env.NEARAI_API_KEY || '';
-    // Never read bot.baseUrl here. It survives a provider switch, and sending the
-    // NEAR AI key to a leftover custom endpoint is key exfiltration.
-    const url = (process.env.NEAR_AI_BASE_URL || 'https://cloud-api.near.ai/v1').replace(/\/$/, '');
-    const modelId = withProvider('nearai', bot.model || process.env.NEAR_AI_MODEL || 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017');
-    if (!apiKey) {
-      return {
-        local: true,
-        reason: 'No NEAR AI key is configured. Add one in Settings or set NEARAI_API_KEY in .env.',
-        providerLabel: 'nearai',
-        modelId,
-        config: null,
-      };
-    }
-    return {
-      local: false,
-      reason: '',
-      providerLabel: 'nearai',
-      modelId,
-      config: { id: modelId, url, apiKey },
     };
   }
 

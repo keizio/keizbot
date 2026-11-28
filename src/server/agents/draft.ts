@@ -38,15 +38,6 @@ interface ModelTarget {
 }
 
 function modelTarget(): ModelTarget | null {
-  const nearaiKey = decryptSecret(getSetting('nearai_api_key') ?? '') || process.env.NEARAI_API_KEY;
-  if (nearaiKey) {
-    const raw = getSetting('nearai_model') || process.env.NEAR_AI_MODEL || 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017';
-    return {
-      url: (process.env.NEAR_AI_BASE_URL || 'https://cloud-api.near.ai/v1').replace(/\/$/, ''),
-      model: raw.replace(/^nearai\//, ''),
-      apiKey: nearaiKey,
-    };
-  }
   const openaiKey = decryptSecret(getSetting('openai_api_key') ?? '') || process.env.OPENAI_API_KEY;
   if (openaiKey) {
     return {

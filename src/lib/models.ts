@@ -9,12 +9,6 @@ export interface ProviderOption {
 }
 
 export const PROVIDER_OPTIONS: ProviderOption[] = [
-  {
-    value: 'nearai',
-    label: 'NEAR AI',
-    hint: 'TEE-backed',
-    model: 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017',
-  },
   { value: 'openai', label: 'OpenAI', hint: 'API key', model: 'gpt-4.1-mini' },
   { value: 'custom', label: 'Custom', hint: 'Ollama, vLLM…', model: 'model' },
   { value: 'local', label: 'Offline', hint: 'no key needed', model: 'keizbot-offline' },
@@ -53,7 +47,6 @@ export function isModelDirty(
 ): boolean {
   if (draft.provider !== bot.provider) return true;
   if (draft.model.trim() !== bot.model) return true;
-  // Base URL is only meaningful for endpoints the operator can point elsewhere.
-  if (draft.provider !== 'nearai' && draft.baseUrl.trim() !== (bot.baseUrl ?? '')) return true;
+  if (draft.baseUrl.trim() !== (bot.baseUrl ?? '')) return true;
   return false;
 }

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { BOT_TOOLS } from './types';
 
-export const providerSchema = z.enum(['nearai', 'openai', 'custom', 'local']);
+export const providerSchema = z.enum(['openai', 'custom', 'local']);
 export const autonomySchema = z.enum(['read_only', 'approve', 'auto']);
 
 /**
@@ -45,8 +45,8 @@ export const createBotSchema = z.object({
   avatarSeed: z.string().min(1).max(80).optional(),
   teamId: z.string().nullable().optional(),
   instructions: z.string().max(20_000).default(''),
-  provider: providerSchema.default('nearai'),
-  model: z.string().max(200).default('nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017'),
+  provider: providerSchema.default('openai'),
+  model: z.string().max(200).default('gpt-4.1-mini'),
   baseUrl: baseUrlSchema.default(""),
   autonomy: autonomySchema.default('approve'),
   tools: z.array(z.enum(BOT_TOOLS)).max(30).default([...BOT_TOOLS]),
@@ -129,12 +129,10 @@ export const approvalSchema = z.object({
 });
 
 export const settingsSchema = z.object({
-  nearaiApiKey: z.string().max(500).optional(),
   openaiApiKey: z.string().max(500).optional(),
   customApiKey: z.string().max(500).optional(),
   openaiBaseUrl: z.string().max(500).optional(),
   openaiModel: z.string().max(200).optional(),
-  nearaiModel: z.string().max(200).optional(),
 });
 
 export const walletVerifySchema = z.object({

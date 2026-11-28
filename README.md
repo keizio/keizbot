@@ -4,7 +4,7 @@ A local-first desktop workspace for a crew of AI bots.
 
 Every bot gets an SVG identity, a role, reusable skills, its own sandboxed
 workspace, terminal and file tools, a task board and a live state. Models run
-through **NEAR AI** (or any OpenAI-compatible endpoint). Sign-in uses **NEAR
+through **any OpenAI-compatible endpoint**. Sign-in uses **NEAR
 wallets (NEP-413)** or **passkeys (WebAuthn PRF)**.
 
 Built with **Tauri 2 · Next.js 16 · Mastra · SQLite**. No hosted backend: the
@@ -142,8 +142,7 @@ Set keys in **Settings** (stored AES-256-GCM in local SQLite) or in `.env`.
 
 | Provider | Base URL | Notes |
 |---|---|---|
-| NEAR AI | `https://cloud-api.near.ai/v1` | Default. Model ids keep the `nearai/` prefix. Prefer the `deepseek-ai/…` TEE-served variant. |
-| OpenAI | `https://api.openai.com/v1` | Any OpenAI-compatible gateway works. |
+| OpenAI | `https://api.openai.com/v1` | Default. Any OpenAI-compatible gateway works. |
 | Custom | per-bot | Ollama, vLLM, LiteLLM, OpenRouter. |
 | Offline | — | Deterministic local provider for demos/tests. |
 
@@ -160,7 +159,7 @@ Tauri 2 shell (Rust)                 Node sidecar (one process)
 └─ native notifications              ├─ SSE replay: /api/runs/:id/events
                                      ├─ Mastra Agent per bot + tools
                                      ├─ SQLite (node:sqlite, WAL)
-                                     └─ NEAR AI / OpenAI-compatible calls
+                                     └─ OpenAI-compatible calls
 ```
 
 Why the Next server is not a static export:
@@ -234,7 +233,7 @@ pnpm db:reset            # dev only
 
 ## Reference
 
-The auth primitives and NEAR AI / Mastra wiring are adapted from the
+The auth primitives and Mastra wiring are adapted from the
 `../nearhackathon` KEIZ project: `apps/web/src/lib/passkey/*`,
 `apps/api/src/auth/nep413.ts`, `apps/api/src/chat/mastra.provider.ts` and
 `.agents/skills/near-ai-cloud`. The NestJS backend, Mongo, RBAC and org scoping

@@ -68,9 +68,9 @@ cannot hand off again; a busy recipient queues the mail instead.
 These rules exist because a provider switch used to be able to leak a key. Do not
 undo them casually.
 
-- A bot's `baseUrl` is honoured **only** for the `custom` provider. NEAR AI reads
-  its endpoint from `NEAR_AI_BASE_URL` or the default, never from the bot, so a
-  leftover custom URL cannot receive the NEAR AI key.
+- A bot's `baseUrl` is honoured **only** for the `custom` provider. Hosted
+  providers read their endpoint from settings or the environment, never from the
+  bot, so a leftover custom URL cannot receive a hosted provider's key.
 - Switching provider clears `baseUrl` in both the header switcher and the bot
   wizard, as defence in depth.
 - The `custom` provider sends a key only if `custom_api_key` or `CUSTOM_API_KEY`
@@ -95,7 +95,7 @@ two-step chain needs a second operator action. That is deliberate.
 
 `src/server/mastra/context.ts` decides what the model actually receives.
 
-- The window comes from the provider: 128k for `nearai`/`openai`, 32k for a
+- The window comes from the provider: 128k for `openai`, 32k for a
   custom endpoint, 16k for local and anything unknown.
 - A run gets 75% of that; the rest is headroom for the reply and tool output.
 - Messages are added newest-first until the budget is hit, then flipped back to

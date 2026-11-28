@@ -3,7 +3,7 @@ export type TaskStatus = 'pending' | 'in_progress' | 'blocked' | 'done' | 'cance
 export type TaskPriority = 'low' | 'normal' | 'high';
 export type RunStatus = 'queued' | 'running' | 'waiting_approval' | 'done' | 'failed' | 'cancelled';
 export type Autonomy = 'read_only' | 'approve' | 'auto';
-export type ProviderKind = 'nearai' | 'openai' | 'custom' | 'local';
+export type ProviderKind = 'openai' | 'custom' | 'local';
 export type TeamWorkspaceMode = 'per_agent' | 'shared';
 
 export interface Organization {
@@ -307,12 +307,10 @@ export interface Approval {
 }
 
 export interface PublicSettings {
-  nearaiKeySet: boolean;
   openaiKeySet: boolean;
   customKeySet: boolean;
   openaiBaseUrl: string;
   openaiModel: string;
-  nearaiModel: string;
   dataDir: string;
   devLogin: boolean;
   network: string;

@@ -9,8 +9,8 @@ const DEMO_BOTS = [
     instructions:
       'You are the primary point of contact. Start by restating the goal in one sentence. Break work into a task board, then do the smallest useful step. Delegate nothing you cannot verify. Be direct and concrete.',
     autonomy: 'approve' as const,
-    provider: 'nearai' as const,
-    model: 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017',
+    provider: 'openai' as const,
+    model: 'gpt-4.1-mini',
     skills: [
       {
         name: 'Triage',
@@ -28,7 +28,7 @@ const DEMO_BOTS = [
       },
     ],
     tasks: [
-      { title: 'Connect a model provider', detail: 'Add a NEAR AI key in Settings so the crew can reason.', status: 'in_progress' as const, priority: 'high' as const },
+      { title: 'Connect a model provider', detail: 'Add an OpenAI key in Settings so the crew can reason.', status: 'in_progress' as const, priority: 'high' as const },
       { title: 'Define the first workflow', detail: 'Pick one recurring job and write the outcome you want.', status: 'pending' as const, priority: 'normal' as const },
     ],
   },
@@ -39,8 +39,8 @@ const DEMO_BOTS = [
     instructions:
       'You are a careful engineer. Inspect before editing. Prefer the smallest diff that solves the problem. Read a file before rewriting it. Run the relevant test or typecheck when available. Never claim a command passed unless you saw its output.',
     autonomy: 'approve' as const,
-    provider: 'nearai' as const,
-    model: 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017',
+    provider: 'openai' as const,
+    model: 'gpt-4.1-mini',
     skills: [
       {
         name: 'Code review',
@@ -61,8 +61,8 @@ const DEMO_BOTS = [
     instructions:
       'You are a researcher. Separate what you know from what you infer. Prefer primary sources. Produce a short answer first, then evidence. Save longer notes to research/ in the workspace.',
     autonomy: 'read_only' as const,
-    provider: 'nearai' as const,
-    model: 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017',
+    provider: 'openai' as const,
+    model: 'gpt-4.1-mini',
     skills: [
       {
         name: 'Source note',

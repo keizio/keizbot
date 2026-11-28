@@ -6,7 +6,6 @@ import {
   Archive,
   Check,
   Copy,
-  Cpu,
   Database,
   Fingerprint,
   Globe2,
@@ -56,12 +55,10 @@ function formatBytes(bytes: number): string {
 export default function SettingsPage() {
   const router = useRouter();
   const [settings, setSettings] = useState<PublicSettings | null>(null);
-  const [nearaiKey, setNearaiKey] = useState('');
   const [openaiKey, setOpenaiKey] = useState('');
   const [customKey, setCustomKey] = useState('');
   const [openaiBaseUrl, setOpenaiBaseUrl] = useState('');
   const [openaiModel, setOpenaiModel] = useState('');
-  const [nearaiModel, setNearaiModel] = useState('');
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
@@ -75,7 +72,6 @@ export default function SettingsPage() {
     setSettings(result.settings);
     setOpenaiBaseUrl(result.settings.openaiBaseUrl ?? '');
     setOpenaiModel(result.settings.openaiModel ?? '');
-    setNearaiModel(result.settings.nearaiModel ?? '');
   };
 
   useEffect(() => {
@@ -90,9 +86,7 @@ export default function SettingsPage() {
       const payload: Record<string, string> = {
         openaiBaseUrl,
         openaiModel,
-        nearaiModel,
       };
-      if (nearaiKey) payload.nearaiApiKey = nearaiKey;
       if (openaiKey) payload.openaiApiKey = openaiKey;
       if (customKey) payload.customApiKey = customKey;
       const result = await api<{ settings: PublicSettings }>('/api/settings', {
@@ -100,7 +94,6 @@ export default function SettingsPage() {
         body: JSON.stringify(payload),
       });
       setSettings(result.settings);
-      setNearaiKey('');
       setOpenaiKey('');
       setCustomKey('');
       setSaved(true);
@@ -112,7 +105,7 @@ export default function SettingsPage() {
     }
   };
 
-  const clearKey = async (name: 'nearaiApiKey' | 'openaiApiKey' | 'customApiKey') => {
+  const clearKey = async (name: 'openaiApiKey' | 'customApiKey') => {
     setBusy(true);
     try {
       const result = await api<{ settings: PublicSettings }>('/api/settings', {
@@ -169,52 +162,6 @@ export default function SettingsPage() {
       )}
 
       <div className="grid gap-x-10 gap-y-8 xl:grid-cols-2">
-        <section className="border-t border-line-soft pt-5">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-md bg-accent/10 text-accent">
-              <Cpu size={14} />
-            </span>
-            <div>
-              <h2 className="text-[15px] font-semibold text-fog">NEAR AI</h2>
-              <p className="text-[12.5px] text-dim">Verifiable private inference · OpenAI-compatible</p>
-            </div>
-            <span className={`chip ml-auto text-[12px] ${settings?.nearaiKeySet ? 'chip-mint' : ''}`}>
-              {settings?.nearaiKeySet ? 'key set' : 'no key'}
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            <Field
-              label="API key"
-              hint="Stored AES-256-GCM in local SQLite. Never returned to the browser, logs or tool output."
-            >
-              <input
-                type="password"
-                value={nearaiKey}
-                onChange={(event) => setNearaiKey(event.target.value)}
-                placeholder={settings?.nearaiKeySet ? '•••••••••••• (set — type to replace)' : 'nearai_…'}
-                className="input font-mono text-[12.5px]"
-                autoComplete="off"
-              />
-            </Field>
-            <Field label="Default model" hint="Keep the nearai/ prefix. The deepseek-ai/… variant is TEE-served.">
-              <input
-                value={nearaiModel}
-                onChange={(event) => setNearaiModel(event.target.value)}
-                className="input font-mono text-[12.5px]"
-              />
-            </Field>
-            <div className="flex items-center justify-between text-[12.5px] text-dim">
-              <span>Base URL: https://cloud-api.near.ai/v1</span>
-              {settings?.nearaiKeySet && (
-                <button type="button" onClick={() => void clearKey('nearaiApiKey')} className="text-danger hover:underline">
-                  clear key
-                </button>
-              )}
-            </div>
-          </div>
-        </section>
-
         <section className="border-t border-line-soft pt-5">
           <div className="mb-4 flex items-center gap-2">
             <span className="flex size-8 items-center justify-center rounded-md bg-sky/10 text-sky">

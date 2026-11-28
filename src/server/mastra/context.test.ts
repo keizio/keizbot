@@ -12,7 +12,6 @@ const msg = (role: 'user' | 'assistant', content: string) => ({ role, content })
 
 describe('contextWindowFor', () => {
   it('gives hosted providers the large window', () => {
-    expect(contextWindowFor({ provider: 'nearai' })).toBe(128_000);
     expect(contextWindowFor({ provider: 'openai' })).toBe(128_000);
   });
 

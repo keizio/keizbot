@@ -40,7 +40,7 @@ export async function* localStream(
       entries.length > 0
         ? `Your workspace contains:\n\n${entries
             .map((entry) => `- \`${entry.name}${entry.type === 'dir' ? '/' : ''}\``)
-            .join('\n')}\n\n_Offline provider: connect NEAR AI or another OpenAI-compatible model in Settings to let me read and edit these files._`
+            .join('\n')}\n\n_Offline provider: connect an OpenAI-compatible model in Settings to let me read and edit these files._`
         : 'The workspace is empty. Create a file in the Files tab, or connect a model so I can do it.';
     for (const chunk of text.match(/.{1,24}/gs) ?? [text]) {
       yield { type: 'text', delta: chunk };
@@ -67,7 +67,7 @@ export async function* localStream(
 
 ${reason}
 
-**To bring me online**, open Settings and add a NEAR AI key, an OpenAI key, or point a bot at any OpenAI-compatible base URL. NEAR AI is the default: \`https://cloud-api.near.ai/v1\` with model \`nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017\`.
+**To bring me online**, open Settings and add an OpenAI key, or point a bot at any OpenAI-compatible base URL with a key if the host needs one.
 
 Once connected I can:
 - read, write and edit files in my workspace

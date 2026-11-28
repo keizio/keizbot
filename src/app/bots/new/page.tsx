@@ -60,7 +60,6 @@ const ROLE_PRESETS = [
 ];
 
 const PROVIDERS: Array<{ value: ProviderKind; label: string; hint: string }> = [
-  { value: 'nearai', label: 'NEAR AI', hint: 'TEE-backed, OpenAI-compatible' },
   { value: 'openai', label: 'OpenAI', hint: 'or any OpenAI-compatible key' },
   { value: 'custom', label: 'Custom', hint: 'Ollama, vLLM, OpenRouter…' },
   { value: 'local', label: 'Offline', hint: 'demo without a key' },
@@ -108,8 +107,8 @@ export default function NewBotPage() {
   const [role, setRole] = useState('');
   // Stable on the server; randomized after mount to avoid a hydration mismatch.
   const [seed, setSeed] = useState('bot-draft');
-  const [provider, setProvider] = useState<ProviderKind>('nearai');
-  const [model, setModel] = useState('nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017');
+  const [provider, setProvider] = useState<ProviderKind>('openai');
+  const [model, setModel] = useState('gpt-4.1-mini');
   const [baseUrl, setBaseUrl] = useState('');
   const [teams, setTeams] = useState<Team[]>([]);
   const [teamId, setTeamId] = useState('');
@@ -166,12 +165,10 @@ export default function NewBotPage() {
       return;
     }
     setSeed((current) => (current === 'bot-draft' ? newAvatarSeed('bot') : current));
-    void api<{ settings: { nearaiModel: string; openaiModel: string; openaiBaseUrl: string } }>('/api/settings')
+    void api<{ settings: { openaiModel: string; openaiBaseUrl: string } }>('/api/settings')
       .then((result) => {
         setModel((current) =>
-          current === 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017'
-            ? (result.settings.nearaiModel ?? current)
-            : current,
+          current === 'gpt-4.1-mini' ? (result.settings.openaiModel ?? current) : current,
         );
         setBaseUrl(result.settings.openaiBaseUrl ?? '');
       })
@@ -183,7 +180,6 @@ export default function NewBotPage() {
     // Never carry a custom endpoint into a hosted provider: the stored URL would
     // otherwise linger on the bot and confuse which key goes where.
     if (next !== 'custom') setBaseUrl('');
-    if (next === 'nearai') setModel('nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017');
     if (next === 'openai') setModel('gpt-4.1-mini');
     if (next === 'custom') setModel('qwen3:8b');
     if (next === 'local') setModel('keizbot-offline');
@@ -562,7 +558,7 @@ export default function NewBotPage() {
                 <div>
                   <h2 className="text-[19px] font-semibold tracking-[-0.025em] text-fog">Which model does it use?</h2>
                   <p className="mt-1 text-[12.5px] text-muted">
-                    Any OpenAI-compatible endpoint works. NEAR AI is the default and runs in an attested TEE.
+                    Any OpenAI-compatible endpoint works. Add a key in Settings, or point the bot at a custom endpoint.
                   </p>
                 </div>
 
@@ -597,14 +593,12 @@ export default function NewBotPage() {
                     value={model}
                     onChange={(event) => setModel(event.target.value)}
                     className="input font-mono text-[12.5px]"
-                    placeholder="nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+                    placeholder="gpt-4.1-mini"
                   />
                   <p className="mt-1.5 text-[12.5px] leading-relaxed text-dim">
-                    {provider === 'nearai'
-                      ? 'Keep the nearai/ prefix. Prefer the deepseek-ai/… variant — it is served by NEAR AI’s TEE.'
-                      : provider === 'custom'
-                        ? 'Mastra treats the first path segment as the provider label. Example: ollama/qwen3:8b.'
-                        : 'Provider keys are stored server-side only and never reach the browser bundle.'}
+                    {provider === 'custom'
+                      ? 'Mastra treats the first path segment as the provider label. Example: ollama/qwen3:8b.'
+                      : 'Provider keys are stored server-side only and never reach the browser bundle.'}
                   </p>
                 </div>
 
@@ -972,7 +966,7 @@ export default function NewBotPage() {
                     </div>
                     <div>
                       <p className="text-dim">Model</p>
-                      <p className="truncate font-mono text-fog">{model.replace(/^nearai\//, '')}</p>
+                      <p className="truncate font-mono text-fog">{model.replace(/^[^/]+\//, '')}</p>
                     </div>
                     <div>
                       <p className="text-dim">Tools</p>

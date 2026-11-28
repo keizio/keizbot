@@ -3,9 +3,7 @@ import { PROVIDER_OPTIONS, isModelDirty, nextModelFor, providerLabel, shortModel
 
 describe('shortModel', () => {
   it('drops the provider prefix Mastra needs', () => {
-    expect(shortModel({ provider: 'nearai', model: 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017' })).toBe(
-      'deepseek-ai/DeepSeek-V4.1-Flash-1017',
-    );
+    expect(shortModel({ provider: 'openai', model: 'openai/gpt-4.1-mini' })).toBe('gpt-4.1-mini');
   });
 
   it('reports offline regardless of the stored model id', () => {
@@ -31,9 +29,7 @@ describe('nextModelFor', () => {
   });
 
   it('substitutes when the current id is a known default', () => {
-    expect(nextModelFor('nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017', 'local')).toBe(
-      'keizbot-offline',
-    );
+    expect(nextModelFor('gpt-4.1-mini', 'local')).toBe('keizbot-offline');
     expect(nextModelFor('gpt-4.1-mini', 'openai')).toBe('gpt-4.1-mini');
   });
 
@@ -42,29 +38,27 @@ describe('nextModelFor', () => {
   });
 
   it('ignores whitespace around a default', () => {
-    expect(nextModelFor('  gpt-4.1-mini  ', 'nearai')).toBe(
-      'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017',
-    );
+    expect(nextModelFor('  gpt-4.1-mini  ', 'custom')).toBe('model');
   });
 });
 
 describe('isModelDirty', () => {
-  const bot = { provider: 'nearai' as const, model: 'nearai/deepseek-ai/DeepSeek-V4.1-Flash-1017', baseUrl: '' };
+  const bot = { provider: 'openai' as const, model: 'gpt-4.1-mini', baseUrl: '' };
 
   it('is clean when nothing changed', () => {
-    expect(isModelDirty(bot, { provider: 'nearai', model: bot.model, baseUrl: '' })).toBe(false);
+    expect(isModelDirty(bot, { provider: 'openai', model: bot.model, baseUrl: '' })).toBe(false);
   });
 
   it('is dirty on a provider change', () => {
-    expect(isModelDirty(bot, { provider: 'openai', model: bot.model, baseUrl: '' })).toBe(true);
+    expect(isModelDirty(bot, { provider: 'custom', model: bot.model, baseUrl: '' })).toBe(true);
   });
 
   it('is dirty on a model change', () => {
-    expect(isModelDirty(bot, { provider: 'nearai', model: 'other-model', baseUrl: '' })).toBe(true);
+    expect(isModelDirty(bot, { provider: 'openai', model: 'other-model', baseUrl: '' })).toBe(true);
   });
 
-  it('ignores base URL edits on providers that do not use one', () => {
-    expect(isModelDirty(bot, { provider: 'nearai', model: bot.model, baseUrl: 'http://x' })).toBe(false);
+  it('sees base URL edits', () => {
+    expect(isModelDirty(bot, { provider: 'openai', model: bot.model, baseUrl: 'http://x' })).toBe(true);
   });
 
   it('sees base URL edits on custom endpoints', () => {
@@ -73,6 +67,6 @@ describe('isModelDirty', () => {
   });
 
   it('treats a whitespace-only model edit as no change', () => {
-    expect(isModelDirty(bot, { provider: 'nearai', model: ` ${bot.model} `, baseUrl: '' })).toBe(false);
+    expect(isModelDirty(bot, { provider: 'openai', model: ` ${bot.model} `, baseUrl: '' })).toBe(false);
   });
 });
